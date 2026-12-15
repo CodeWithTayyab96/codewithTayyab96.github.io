@@ -15,6 +15,7 @@
 <link rel="canonical" href="https://tayyabimran.cv/">
 <meta name="theme-color" content="#100e0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23100e0c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23d97a4f' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -119,8 +120,8 @@ section h2{font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.1}
 .star{background:none;border:none;padding:.2rem;cursor:pointer;color:var(--rule-2);font-size:1.9rem;line-height:1;transition:color .15s}
 .star:hover,.star.on{color:var(--accent)}
 label{display:block;font-size:.92rem;font-weight:600;color:var(--ink);margin:1.1rem 0 .35rem}
-input[type="text"],textarea{width:100%;font:400 1rem var(--sans);color:var(--ink);background:var(--bg-2);border:1px solid var(--rule-2);border-radius:0;padding:.7rem .85rem}
-input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+input[type="text"],input[type="email"],select,textarea{width:100%;font:400 1rem var(--sans);color:var(--ink);background:var(--bg-2);border:1px solid var(--rule-2);border-radius:0;padding:.7rem .85rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
 textarea{min-height:96px;resize:vertical}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .submit{margin-top:1.2rem;background:var(--accent);border:1px solid var(--accent);color:#1a120c;font:600 .98rem var(--sans);padding:.7rem 1.6rem;cursor:pointer}
@@ -136,6 +137,10 @@ textarea{min-height:96px;resize:vertical}
 .empty-note{color:var(--muted);padding:1.2rem 0}
 .fb-note{color:var(--muted);font-size:.95rem;margin-top:1.2rem}
 
+.inquiry{max-width:640px;margin-top:2.6rem;border-top:1px solid var(--rule);padding-top:.4rem}
+.inquiry h3{font-size:1.45rem;margin-top:1.4rem}
+.inquiry .form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+@media (max-width:640px){.inquiry .form-row{grid-template-columns:1fr}}
 .contact{padding-bottom:4.5rem}
 .contact .big{font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.3rem);color:var(--ink);line-height:1.25;max-width:30ch;margin-top:1.4rem}
 .contact p{max-width:60ch;margin-top:1.2rem}
@@ -154,10 +159,10 @@ footer{border-top:1px solid var(--rule);padding:2rem 0 2.6rem;font-size:.92rem;c
     <a class="brand" href="#top">Muhammad Tayyab Imran</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <nav class="nav-links" id="nav-links" aria-label="Sections">
+      <a href="#projects">Projects</a>
       <a href="#services">Services</a>
       <a href="#skills">Skills</a>
       <a href="#journey">Journey</a>
-      <a href="#projects">Projects</a>
       <a href="#feedback">Feedback</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -170,71 +175,22 @@ footer{border-top:1px solid var(--rule);padding:2rem 0 2.6rem;font-size:.92rem;c
     <h1>Muhammad Tayyab Imran</h1>
     <p class="roles">Android Developer, Web Developer, AI Tools Builder</p>
     <p class="tagline">I build apps people can actually use, then I ship them and keep improving them.</p>
-    <p class="intro">BS Software Engineering student at The University of Faisalabad who ships real products: Android apps, web apps, a Windows desktop app selling on Gumroad, WhatsApp bots and public APIs. Every project below has a live demo you can open.</p>
+    <p class="intro">BS Software Engineering student at The University of Faisalabad who ships real products: Android apps, web apps, a Windows desktop app selling on Gumroad, WhatsApp bots and public APIs. Most projects below have a live demo you can open right now.</p>
     <p class="hero-meta"><span>Punjab, Pakistan</span><span>Freelance and contract work</span><span>Replies by email and LinkedIn</span></p>
     <p class="hero-links"><a href="#projects">See live demos</a><a href="#contact">Start a project</a></p>
   </div>
 
   <div class="stats" aria-label="Highlights">
     <div class="stats-grid">
-      <div class="stat"><div class="n">7</div><p>live products with working demos on this page</p></div>
+      <div class="stat"><div class="n">7</div><p>products built and shipped, most with live demos</p></div>
       <div class="stat"><div class="n">240</div><p>commands in the Optimus-Bot WhatsApp bot</p></div>
-      <div class="stat"><div class="n">12</div><p>free browser tools running at tayyabimran.cv</p></div>
+      <div class="stat"><div class="n">12</div><p>free browser tools at tayyabimran-cv.vercel.app</p></div>
       <div class="stat"><div class="n">v1.28</div><p>current release of the Blood Donation Android app</p></div>
     </div>
   </div>
 
-  <section id="services">
-    <div class="sec-head"><span class="no">01</span><h2>What I can create for you</h2></div>
-    <p class="lede">Practical builds for small businesses, clinics, shops, students and founders. Fixed scope, honest timelines, and a working demo before you commit to more.</p>
-    <ul class="rows">
-      <li><span class="idx">01</span><div><h3>Android app development</h3><p>Native Android apps in Kotlin with Jetpack Compose, local storage, accounts and cloud sync when the product needs it.</p></div></li>
-      <li><span class="idx">02</span><div><h3>Web apps and landing pages</h3><p>Fast, clean websites and web apps in TypeScript and React, from a product landing page to a full AI chat interface.</p></div></li>
-      <li><span class="idx">03</span><div><h3>WhatsApp bots and automation</h3><p>WhatsApp bots in Node.js for orders, replies, downloads and customer support, with hundreds of commands already in production.</p></div></li>
-      <li><span class="idx">04</span><div><h3>APIs and backends</h3><p>Public and private APIs on Cloudflare Workers and Supabase: auth, license checks, payments webhooks, rate limits and storage.</p></div></li>
-      <li><span class="idx">05</span><div><h3>AI tools and integrations</h3><p>AI chat, transcription, and assistant features wired into your product, using the model that fits your budget and language.</p></div></li>
-      <li><span class="idx">06</span><div><h3>Windows desktop apps</h3><p>Small, fast Windows utilities in Rust, with installers, auto-updates and license keys, sold through Gumroad.</p></div></li>
-    </ul>
-  </section>
-
-  <section id="skills">
-    <div class="sec-head"><span class="no">02</span><h2>Skills and tech</h2></div>
-    <p class="lede">The stack behind the live products below. No percentages, just what each tool is used for in production.</p>
-    <div class="cols">
-      <div class="skill"><h3>Android</h3><p>Kotlin, Jetpack Compose, SQLite, Supabase sync, Play-ready releases</p></div>
-      <div class="skill"><h3>Web</h3><p>TypeScript, React, Node.js, HTML and CSS, Vercel</p></div>
-      <div class="skill"><h3>Desktop</h3><p>Rust, Windows installers, Auto-updates, License keys</p></div>
-      <div class="skill"><h3>Backend and APIs</h3><p>Cloudflare Workers, Supabase, REST APIs, Webhooks, KV storage</p></div>
-      <div class="skill"><h3>Tools</h3><p>Git and GitHub, GitHub Actions, Gumroad, Render, Python</p></div>
-      <div class="skill"><h3>Also building with</h3><p>C++ and data structures, WhatsApp automation, AI APIs, Urdu and Punjabi support</p></div>
-    </div>
-  </section>
-
-  <section id="journey">
-    <div class="sec-head"><span class="no">03</span><h2>My journey so far</h2></div>
-    <p class="lede">An honest student-builder timeline. No invented jobs: courses finished, products shipped, and one application in review.</p>
-    <ul class="rows journey">
-      <li><span class="when">Training</span><div><h3>DigiSkills certificates</h3><p>Completed Artificial Intelligence Using Python and Freelancing through DigiSkills, the base for the AI tools and client work that followed.</p></div></li>
-      <li><span class="when">Shipped</span><div><h3>Blood Donation Management app</h3><p>Built and released a full Android app for donors, requests and camps, now at version 1.28 with cloud sync and in-app updates.</p></div></li>
-      <li><span class="when">Shipped</span><div><h3>Bots, APIs and web apps</h3><p>Optimus-Bot grew to 240 WhatsApp commands, tayyab-bot-api opened as a free public API, and NeuralChat went live as an AI chat web app.</p></div></li>
-      <li><span class="when">Now</span><div><h3>Pak Angels Cohort 12</h3><p>In Aspire Pakistan training for Generative and Agentic AI, building agent skills alongside university coursework.</p></div></li>
-      <li><span class="when">Launched</span><div><h3>Jarvis Pro on Gumroad</h3><p>Jarvis, a living notch for Windows, launched as a free app with a paid Pro tier, instant license keys and a 7-day free trial.</p></div></li>
-      <li><span class="when">Applied</span><div><h3>National Idea Bank Pre-Incubation</h3><p>Application submitted with Jarvis as the idea: a solo-built product, already selling, looking for its first wider audience.</p></div></li>
-    </ul>
-  </section>
-
-  <section id="affiliations">
-    <div class="sec-head"><span class="no">04</span><h2>Affiliations</h2></div>
-    <p class="lede">Where I study and train. Three places, all current.</p>
-    <ul class="rows">
-      <li><span class="idx">01</span><div><h3>Aspire Pakistan</h3><p class="meta">Pak Angels Cohort 12</p><p>Six-week Generative and Agentic AI training and hackathon programme, with weekly sessions and quizzes.</p></div></li>
-      <li><span class="idx">02</span><div><h3>DigiSkills</h3><p class="meta">Certified learner</p><p>Certificates in Artificial Intelligence Using Python and Freelancing, completed and verified.</p></div></li>
-      <li><span class="idx">03</span><div><h3>The University of Faisalabad</h3><p class="meta">BS Software Engineering</p><p>Studying software engineering while shipping products outside the classroom, from Android apps to a paid Windows app.</p></div></li>
-    </ul>
-  </section>
-
   <section id="projects">
-    <div class="sec-head"><span class="no">05</span><h2>Featured projects</h2></div>
+    <div class="sec-head"><span class="no">01</span><h2>Shipped products and live demos</h2></div>
     <p class="lede">Every project opens the real thing. Try the demo first, then decide if I should build yours.</p>
     <ul class="rows">
       <li><span class="idx">01</span><div>
@@ -260,7 +216,7 @@ footer{border-top:1px solid var(--rule);padding:2rem 0 2.6rem;font-size:.92rem;c
         <p class="links"><a href="projects/neuralchat/">View project</a><a href="https://neuralchat.live" target="_blank" rel="noopener">Live demo &#8599;</a></p>
       </div></li>
       <li><span class="idx">04</span><div>
-        <p class="live">Live</p>
+        <p class="live">In development</p>
         <h3>AutoPilot</h3>
         <p>Android automation app with a visual step builder, so anyone can build a browsing automation without writing JSON. Version 1.1.0 with a one-tap demo run.</p>
         <p class="meta">Kotlin, Jetpack Compose, Automation, Android</p>
@@ -275,9 +231,9 @@ footer{border-top:1px solid var(--rule);padding:2rem 0 2.6rem;font-size:.92rem;c
       </div></li>
       <li><span class="idx">06</span><div>
         <p class="live">Live</p>
-        <h3>Free Tools at tayyabimran.cv</h3>
-        <p>Twelve browser-only tools on my own domain: word counter, password and QR generators, JSON formatter, image compressor, converters and calculators. Nothing is uploaded.</p>
-        <p class="meta">JavaScript, SEO, Own domain, Ad-supported</p>
+        <h3>Free Tools</h3>
+        <p>Twelve browser-only tools: word counter, password and QR generators, JSON formatter, image compressor, converters and calculators. Nothing is uploaded.</p>
+        <p class="meta">JavaScript, SEO, Browser-only, Ad-supported</p>
         <p class="links"><a href="https://tayyabimran-cv.vercel.app" target="_blank" rel="noopener">Live demo &#8599;</a></p>
       </div></li>
       <li><span class="idx">07</span><div>
@@ -289,7 +245,51 @@ footer{border-top:1px solid var(--rule);padding:2rem 0 2.6rem;font-size:.92rem;c
       </div></li>
     </ul>
   </section>
-
+  <section id="services">
+    <div class="sec-head"><span class="no">02</span><h2>What I can build for you</h2></div>
+    <p class="lede">Practical builds for small businesses, clinics, shops, students and founders. Fixed scope, honest timelines, and a working demo before you commit to more.</p>
+    <ul class="rows">
+      <li><span class="idx">01</span><div><h3>Android app development</h3><p>Native Android apps in Kotlin with Jetpack Compose, local storage, accounts and cloud sync when the product needs it.</p></div></li>
+      <li><span class="idx">02</span><div><h3>Web apps and landing pages</h3><p>Fast, clean websites and web apps in TypeScript and React, from a product landing page to a full AI chat interface.</p></div></li>
+      <li><span class="idx">03</span><div><h3>WhatsApp bots and automation</h3><p>WhatsApp bots in Node.js for orders, replies, downloads and customer support, with hundreds of commands already in production.</p></div></li>
+      <li><span class="idx">04</span><div><h3>APIs and backends</h3><p>Public and private APIs on Cloudflare Workers and Supabase: auth, license checks, payments webhooks, rate limits and storage.</p></div></li>
+      <li><span class="idx">05</span><div><h3>AI tools and integrations</h3><p>AI chat, transcription, and assistant features wired into your product, using the model that fits your budget and language.</p></div></li>
+      <li><span class="idx">06</span><div><h3>Windows desktop apps</h3><p>Small, fast Windows utilities in Rust, with installers, auto-updates and license keys, sold through Gumroad.</p></div></li>
+    </ul>
+  </section>
+  <section id="skills">
+    <div class="sec-head"><span class="no">03</span><h2>Production skills and tools</h2></div>
+    <p class="lede">The stack behind the live products below. No percentages, just what each tool is used for in production.</p>
+    <div class="cols">
+      <div class="skill"><h3>Android</h3><p>Kotlin, Jetpack Compose, SQLite, Supabase sync, Play-ready releases</p></div>
+      <div class="skill"><h3>Web</h3><p>TypeScript, React, Node.js, HTML and CSS, Vercel</p></div>
+      <div class="skill"><h3>Desktop</h3><p>Rust, Windows installers, Auto-updates, License keys</p></div>
+      <div class="skill"><h3>Backend and APIs</h3><p>Cloudflare Workers, Supabase, REST APIs, Webhooks, KV storage</p></div>
+      <div class="skill"><h3>Tools</h3><p>Git and GitHub, GitHub Actions, Gumroad, Render, Python</p></div>
+      <div class="skill"><h3>Also building with</h3><p>C++ and data structures, WhatsApp automation, AI APIs, Urdu and Punjabi support</p></div>
+    </div>
+  </section>
+  <section id="journey">
+    <div class="sec-head"><span class="no">04</span><h2>Builder timeline</h2></div>
+    <p class="lede">An honest student-builder timeline. No invented jobs: courses finished, products shipped, and one application in review.</p>
+    <ul class="rows journey">
+      <li><span class="when">Training</span><div><h3>DigiSkills certificates</h3><p>Completed Artificial Intelligence Using Python and Freelancing through DigiSkills, the base for the AI tools and client work that followed.</p></div></li>
+      <li><span class="when">Shipped</span><div><h3>Blood Donation Management app</h3><p>Built and released a full Android app for donors, requests and camps, now at version 1.28 with cloud sync and in-app updates.</p></div></li>
+      <li><span class="when">Shipped</span><div><h3>Bots, APIs and web apps</h3><p>Optimus-Bot grew to 240 WhatsApp commands, tayyab-bot-api opened as a free public API, and NeuralChat went live as an AI chat web app.</p></div></li>
+      <li><span class="when">Now</span><div><h3>Pak Angels Cohort 12</h3><p>In Aspire Pakistan training for Generative and Agentic AI, building agent skills alongside university coursework.</p></div></li>
+      <li><span class="when">Launched</span><div><h3>Jarvis Pro on Gumroad</h3><p>Jarvis, a living notch for Windows, launched as a free app with a paid Pro tier, instant license keys and a 7-day free trial.</p></div></li>
+      <li><span class="when">Applied</span><div><h3>National Idea Bank Pre-Incubation</h3><p>Application submitted with Jarvis as the idea: a solo-built product, already selling, looking for its first wider audience.</p></div></li>
+    </ul>
+  </section>
+  <section id="affiliations">
+    <div class="sec-head"><span class="no">05</span><h2>Where I study and train</h2></div>
+    <p class="lede">Where I study and train. Three places, all current.</p>
+    <ul class="rows">
+      <li><span class="idx">01</span><div><h3>Aspire Pakistan</h3><p class="meta">Pak Angels Cohort 12</p><p>Six-week Generative and Agentic AI training and hackathon programme, with weekly sessions and quizzes.</p></div></li>
+      <li><span class="idx">02</span><div><h3>DigiSkills</h3><p class="meta">Certified learner</p><p>Certificates in Artificial Intelligence Using Python and Freelancing, completed and verified.</p></div></li>
+      <li><span class="idx">03</span><div><h3>The University of Faisalabad</h3><p class="meta">BS Software Engineering</p><p>Studying software engineering while shipping products outside the classroom, from Android apps to a paid Windows app.</p></div></li>
+    </ul>
+  </section>
   <section id="certifications">
     <div class="sec-head"><span class="no">06</span><h2>Certifications and training</h2></div>
     <p class="lede">Finished courses and the training running now.</p>
@@ -299,7 +299,6 @@ footer{border-top:1px solid var(--rule);padding:2rem 0 2.6rem;font-size:.92rem;c
       <li><span class="idx">03</span><div><h3>Pak Angels Cohort 12</h3><p class="meta">Aspire Pakistan, in progress</p><p>Generative and Agentic AI training with hackathons, building toward a certificate and a working agent product.</p></div></li>
     </ul>
   </section>
-
   <section id="feedback">
     <div class="sec-head"><span class="no">07</span><h2>Share your thoughts</h2></div>
     <p class="lede">Enjoyed exploring the demos? Leave a like, rate the portfolio, or write a comment. Counts are real and shared for every visitor.</p>
@@ -345,7 +344,6 @@ footer{border-top:1px solid var(--rule);padding:2rem 0 2.6rem;font-size:.92rem;c
     <p class="empty-note" id="comments-empty">No comments yet. Yours could be the first.</p>
     <p class="fb-note" id="feedback-note" hidden>Feedback is being reconnected. The demos above still work, and email reaches me any time.</p>
   </section>
-
   <section id="contact" class="contact">
     <div class="sec-head"><span class="no">08</span><h2>Have a project in mind?</h2></div>
     <p class="big">Tell me what you want built, and I will reply with a clear scope, a fair price and a timeline I can keep.</p>
@@ -356,6 +354,45 @@ footer{border-top:1px solid var(--rule);padding:2rem 0 2.6rem;font-size:.92rem;c
       <a href="https://github.com/CodeWithTayyab96" target="_blank" rel="noopener">GitHub &#8599;</a>
       <a href="https://tayyabuzone.gumroad.com/" target="_blank" rel="noopener">Gumroad store &#8599;</a>
     </p>
+    <div class="inquiry">
+      <h3>Send a project inquiry</h3>
+      <p>Tell me what you want built. Your inquiry is stored privately and read only by me, never shown on this page.</p>
+      <form id="inquiry-form" novalidate>
+        <div class="form-row">
+          <div>
+            <label for="inq-name">Your name</label>
+            <input type="text" id="inq-name" name="name" required maxlength="80" autocomplete="name" placeholder="Your full name">
+          </div>
+          <div>
+            <label for="inq-email">Email address</label>
+            <input type="email" id="inq-email" name="email" required maxlength="140" autocomplete="email" placeholder="you@company.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="inq-type">Project type</label>
+            <select id="inq-type" name="project_type">
+              <option value="Android App Development">Android App Development</option>
+              <option value="Web App / Landing Page">Web App / Landing Page</option>
+              <option value="WhatsApp Bot and Automation">WhatsApp Bot and Automation</option>
+              <option value="API / Supabase Backend">API / Supabase Backend</option>
+              <option value="AI Tool / Integration">AI Tool / Integration</option>
+              <option value="Windows Desktop App (Rust)">Windows Desktop App (Rust)</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="inq-budget">Estimated budget / timeline (optional)</label>
+            <input type="text" id="inq-budget" name="budget" maxlength="120" placeholder="e.g. Fixed scope, 2 to 4 weeks">
+          </div>
+        </div>
+        <label for="inq-message">Project details</label>
+        <textarea id="inq-message" name="message" rows="4" required maxlength="2000" placeholder="Describe what you want to build, key features, and any target deadline"></textarea>
+        <input class="hp" type="text" id="inquiry-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="submit" type="submit" id="inquiry-btn">Send inquiry</button>
+        <p class="status" id="inquiry-status" role="status"></p>
+      </form>
+    </div>
   </section>
 </main>
 
@@ -430,7 +467,7 @@ footer{border-top:1px solid var(--rule);padding:2rem 0 2.6rem;font-size:.92rem;c
       'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
       'Content-Type': 'application/json'
     };
-    if (options.method === 'POST') options.headers['Prefer'] = 'return=representation';
+    if (options.method === 'POST') options.headers['Prefer'] = options.minimal ? 'return=minimal' : 'return=representation';
     return fetch(SUPABASE_URL + '/rest/v1/' + path, options).then(function (r) {
       if (!r.ok) throw new Error('request failed');
       return r.status === 204 ? null : r.json();
@@ -468,7 +505,7 @@ footer{border-top:1px solid var(--rule);padding:2rem 0 2.6rem;font-size:.92rem;c
 
   function loadFeedback() {
     if (!configured) { offline(); return Promise.resolve(); }
-    return rest('portfolio_feedback?select=kind,name,message,rating,created_at&order=created_at.desc&limit=200')
+    return rest('portfolio_feedback?select=kind,name,message,rating,created_at&kind=in.(like,rating,comment)&order=created_at.desc&limit=200')
       .then(function (rows) {
         var likes = 0, sum = 0, count = 0, comments = [];
         rows.forEach(function (r) {
@@ -545,6 +582,39 @@ footer{border-top:1px solid var(--rule);padding:2rem 0 2.6rem;font-size:.92rem;c
         commentStatus.classList.add('error');
       })
       .then(function () { commentBtn.disabled = false; });
+  });
+  /* Project inquiry: kind='inquiry' rows, insert-only for anon, never read back.
+     Needs INQUIRY-SQL.sql run once in the NeuralChat Supabase project;
+     until then this fails quietly and points the visitor to email. */
+  var inqForm = document.getElementById('inquiry-form');
+  var inqStatus = document.getElementById('inquiry-status');
+  var inqBtn = document.getElementById('inquiry-btn');
+  inqForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (document.getElementById('inquiry-website').value) return; /* honeypot */
+    var name = document.getElementById('inq-name').value.trim();
+    var email = document.getElementById('inq-email').value.trim();
+    var message = document.getElementById('inq-message').value.trim();
+    inqStatus.classList.remove('error');
+    if (name.length < 2) { inqStatus.textContent = 'Please enter your name.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { inqStatus.textContent = 'Please enter a valid email address.'; return; }
+    if (message.length < 10) { inqStatus.textContent = 'Please share at least 10 characters about your project.'; return; }
+    if (!configured) { inqStatus.textContent = 'Inquiry form is being reconnected. Please email tayyabuq1@gmail.com instead.'; return; }
+    inqBtn.disabled = true;
+    rest('portfolio_feedback', { method: 'POST', minimal: true, body: JSON.stringify({
+      kind: 'inquiry',
+      name: name.slice(0, 80),
+      email: email.slice(0, 140),
+      project_type: document.getElementById('inq-type').value,
+      budget: document.getElementById('inq-budget').value.trim().slice(0, 120) || null,
+      message: message.slice(0, 2000)
+    }) }).then(function () {
+      inqForm.reset();
+      inqStatus.textContent = 'Inquiry sent. I will reply by email.';
+    }).catch(function () {
+      inqStatus.textContent = 'Could not send that yet. Please email tayyabuq1@gmail.com instead.';
+      inqStatus.classList.add('error');
+    }).then(function () { inqBtn.disabled = false; });
   });
 })();
 </script>
