@@ -27,6 +27,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tayyabimran.cv/projects/free-tools/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tayyabimran.cv/projects/tayyab-bot-api/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
