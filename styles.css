@@ -83,10 +83,23 @@ html.js .theme-picker { display: flex; }
 .theme-dot[data-theme-choice="ink-paper"] i { background: linear-gradient(135deg, #f4efe6 55%, #b3542e 55%); }
 .theme-dot[data-theme-choice="emerald-terminal"] i { background: linear-gradient(135deg, #06110c 55%, #34d399 55%); }
 @media (max-width: 1120px) { .theme-name { display: none; } }
+@media (min-width: 801px) and (max-width: 1120px) {
+  .nav { gap: 1rem; }
+  .wordmark { font-size: 1rem; }
+  .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+  .theme-dot { width: 28px; }
+}
 @media (max-width: 800px) {
   .theme-picker { margin-left: auto; }
   .menu-btn { margin-left: 0.4rem; }
   .theme-dot { width: 30px; }
+}
+@media (max-width: 560px) {
+  .nav { gap: 0.5rem; }
+  .wordmark { font-size: 0; }
+  .wordmark::after { content: "Tayyab Imran"; font-size: 1rem; }
+  .theme-dot { width: 26px; }
+  .menu-btn { padding: 0.35rem 0.55rem; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
