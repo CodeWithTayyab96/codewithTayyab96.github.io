@@ -1,253 +1,86 @@
-/* ==========================================================================
-   Portfolio motion layer
-   - terminal boot sequence (typed)
-   - scroll-reveal via IntersectionObserver
-   - staggered indices for cascading children
-   - metric count-up
-   Everything degrades safely: without JS the page is fully visible and static.
-   ========================================================================== */
-
+/* Shared navigation and motion. All content is visible until animation starts. */
 (function () {
   'use strict';
 
-  /* Signal that JS is alive. The reveal CSS is scoped to .js so that a
-     failed/blocked script can never leave the page stuck invisible. */
-  document.documentElement.className += ' js';
-
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- footer year ---------- */
-  var yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  /* ======================================================================
-     SCROLL REVEAL
-     Elements are marked in HTML with .reveal (or .reveal-stagger for a
-     container whose children cascade). The `.js` class is only set here,
-     so if this file fails to load the CSS never hides anything.
-
-     Robustness: the observer is deliberately forgiving (threshold 0, a
-     positive bottom margin so items fire as soon as they peek in), plus a
-     hard timeout that reveals everything if anything goes wrong. Content
-     can never be permanently stuck at opacity 0.
-     ====================================================================== */
-  function initReveal() {
-    var targets = document.querySelectorAll('.reveal, .reveal-stagger');
-    if (!targets.length) return;
-
-    function showAll() {
-      Array.prototype.forEach.call(targets, function (el) {
-        el.classList.add('is-in');
-      });
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var menu = document.getElementById('menu-btn');
+  var nav = document.getElementById('nav-links');
+  if (menu && nav) {
+    function closeMenu(restoreFocus) {
+      nav.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
+      menu.textContent = 'Menu';
+      if (restoreFocus) menu.focus();
     }
-
-    /* no observer support, or motion is unwelcome: skip straight to visible */
-    if (reduced || !('IntersectionObserver' in window)) {
-      showAll();
-      return;
-    }
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);           /* reveal once, then stop watching */
-      });
-    }, {
-      /* trigger as soon as any part enters, and start a little early so the
-         motion is already underway by the time the element is fully on screen */
-      root: null,
-      rootMargin: '0px 0px -5% 0px',
-      threshold: 0
+    menu.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(open));
+      menu.textContent = open ? 'Close' : 'Menu';
     });
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) closeMenu(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('open')) closeMenu(true);
+    });
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.nav') && nav.classList.contains('open')) closeMenu(false);
+    });
+    window.matchMedia('(min-width: 801px)').addEventListener('change', function (event) {
+      if (event.matches) closeMenu(false);
+    });
+  }
 
-    Array.prototype.forEach.call(targets, function (el) { io.observe(el); });
+  if (reduced.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
-    /* Safety net: whatever happens above, nothing stays hidden for long.
-       Elements already on screen at load are revealed by the observer on its
-       first pass; this covers anything the observer might miss. */
-    window.setTimeout(function () {
-      Array.prototype.forEach.call(targets, function (el) {
-        var r = el.getBoundingClientRect();
-        var inOrAbove = r.top < window.innerHeight * 1.1;
-        if (inOrAbove) el.classList.add('is-in');
-      });
-    }, 900);
-
-    /* Last-resort net: after a few seconds, if something is STILL hidden but
-       actually within (or above) the viewport, force it visible. */
-    window.setTimeout(function () {
-      Array.prototype.forEach.call(targets, function (el) {
-        if (el.classList.contains('is-in')) return;
-        var r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) {
-          el.classList.add('is-in');
+  /* Animate only elements entering view. Nothing is hidden waiting for JS. */
+  var targets = document.querySelectorAll('.reveal, .line-reveal, [data-count], .shot-frame');
+  var active = [];
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      observer.unobserve(el);
+      if (reduced.matches) return;
+      if (el.hasAttribute('data-count')) {
+        var end = Number(el.getAttribute('data-count'));
+        var started;
+        var original = el.textContent;
+        /* Keep the final number available to assistive technology. */
+        el.setAttribute('aria-label', original);
+        function frame(now) {
+          if (reduced.matches) { el.textContent = original; return; }
+          if (!started) started = now;
+          var progress = Math.min((now - started) / 700, 1);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - progress, 3))));
+          if (progress < 1) requestAnimationFrame(frame);
+          else el.textContent = original;
         }
-      });
-    }, 2600);
-  }
-
-  /* assign --i indices so .reveal-stagger children cascade */
-  function indexStaggered() {
-    var groups = document.querySelectorAll('.reveal-stagger');
-    Array.prototype.forEach.call(groups, function (group) {
-      Array.prototype.forEach.call(group.children, function (child, i) {
-        child.style.setProperty('--i', i);
-      });
-    });
-  }
-
-  /* index panel code lines so they print in sequence */
-  function indexPanelLines() {
-    var panels = document.querySelectorAll('.panel-body');
-    Array.prototype.forEach.call(panels, function (body) {
-      Array.prototype.forEach.call(body.querySelectorAll('.pl'), function (line, i) {
-        line.style.setProperty('--n', i);
-      });
-    });
-  }
-
-  /* ======================================================================
-     METRIC COUNT-UP
-     Parses the target from the element, animates 0 -> target using an
-     ease-out curve. Preserves thousands separators and suffixes.
-     ====================================================================== */
-  function countUp(el) {
-    var raw = el.textContent.trim();
-    var match = raw.match(/^([\d,]+)(.*)$/);
-    if (!match) return;
-
-    var target = parseInt(match[1].replace(/,/g, ''), 10);
-    var suffix = match[2] || '';
-    var grouped = match[1].indexOf(',') !== -1;
-    var duration = 1100;
-    var start = null;
-
-    function frame(ts) {
-      if (start === null) start = ts;
-      var p = Math.min((ts - start) / duration, 1);
-      /* expo-out so it decelerates into the final value */
-      var eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-      var value = Math.round(target * eased);
-      el.textContent = (grouped ? value.toLocaleString('en-US') : String(value)) + suffix;
-      if (p < 1) requestAnimationFrame(frame);
-      else el.textContent = raw;   /* land exactly on the authored string */
-    }
-    requestAnimationFrame(frame);
-  }
-
-  function initCountUp() {
-    var nums = document.querySelectorAll('.metric-num');
-    if (!nums.length) return;
-
-    if (reduced || !('IntersectionObserver' in window)) return;  /* leave as authored */
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        countUp(entry.target);
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.5 });
-
-    Array.prototype.forEach.call(nums, function (el) { io.observe(el); });
-  }
-
-  /* ======================================================================
-     TERMINAL BOOT SEQUENCE
-     ====================================================================== */
-  var term = document.getElementById('terminal');
-
-  var LINES = [
-    { cmd: 'whoami' },
-    { out: 'Tayyab — Software Engineering student, Faisalabad, PK' },
-    { cmd: 'cat focus.json' },
-    { key: '"focus"', val: '"AI-assisted dev, systems, mobile"' },
-    { key: '"learning"', val: '"how LLMs actually work"' },
-    { cmd: 'npm test --if-present' },
-    { ok: '363 passing', muted: ' (19 files, 0 failing)' },
-    { cmd: 'ls availability/' },
-    { out: 'freelance/   internships/   interesting-problems/', dim: true }
-  ];
-
-  function escapeHtml(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-
-  function buildLine(line) {
-    if (line.cmd) {
-      return '<span class="term-row"><span class="term-prompt">$ </span>' + escapeHtml(line.cmd) + '</span>';
-    }
-    if (line.key !== undefined) {
-      return '<span class="term-row">&nbsp;&nbsp;<span class="term-key">' + escapeHtml(line.key) +
-             '</span>: <span class="term-val">' + escapeHtml(line.val) + '</span></span>';
-    }
-    if (line.ok !== undefined) {
-      return '<span class="term-row"><span class="term-ok">✓ ' + escapeHtml(line.ok) +
-             '</span><span class="term-out">' + escapeHtml(line.muted || '') + '</span></span>';
-    }
-    return '<span class="term-row"><span class="term-out">' + escapeHtml(line.out) + '</span></span>';
-  }
-
-  function runTerminal() {
-    if (!term) return;
-
-    if (reduced) {
-      term.innerHTML = LINES.map(buildLine).join('');
-      return;
-    }
-
-    var booted = [];
-    var i = 0;
-
-    function next() {
-      if (i >= LINES.length) {
-        term.innerHTML = booted.join('') +
-          '<span class="term-row">&nbsp;</span>' +
-          '<span class="term-row"><span class="term-prompt">$ </span><span class="term-cursor"></span></span>';
-        return;
-      }
-
-      var line = LINES[i];
-      booted.push(buildLine(line));
-
-      if (line.cmd) {
-        /* type the command character by character */
-        var ch = 0;
-        term.innerHTML = booted.slice(0, -1).join('') +
-          '<span class="term-row"><span class="term-prompt">$ </span>' +
-          '<span id="typing"></span><span class="term-cursor"></span></span>';
-        var slot = term.querySelector('#typing');
-
-        (function tick() {
-          if (ch < line.cmd.length) {
-            slot.textContent += line.cmd.charAt(ch++);
-            setTimeout(tick, 42);
-          } else {
-            setTimeout(function () { i++; next(); }, 220);
-          }
-        })();
+        requestAnimationFrame(frame);
+      } else if (el.classList.contains('line-reveal')) {
+        el.querySelectorAll(':scope > span > span').forEach(function (line, index) {
+          active.push(line.animate([
+            { transform: 'translateY(12px)' }, { transform: 'none' }
+          ], { duration: 620, delay: index * 65, easing: 'cubic-bezier(.22,1,.36,1)' }));
+        });
+      } else if (el.classList.contains('shot-frame')) {
+        var image = el.querySelector('img');
+        if (image) active.push(image.animate([
+          { transform: 'scale(1.018)' }, { transform: 'scale(1)' }
+        ], { duration: 850, easing: 'cubic-bezier(.22,1,.36,1)' }));
       } else {
-        term.innerHTML = booted.join('') + '<span class="term-row">&nbsp;</span>';
-        setTimeout(function () { i++; next(); }, line.ok !== undefined ? 430 : 310);
+        active.push(el.animate([
+          { opacity: 0.65, transform: 'translateY(12px)' },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 550, easing: 'cubic-bezier(.22,1,.36,1)' }));
       }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px 0px 0px' });
+  targets.forEach(function (el) { observer.observe(el); });
+  reduced.addEventListener('change', function (event) {
+    if (event.matches) {
+      observer.disconnect();
+      active.forEach(function (animation) { animation.cancel(); });
     }
-
-    setTimeout(next, 380);
-  }
-
-  /* ---------- boot ---------- */
-  function init() {
-    indexStaggered();
-    indexPanelLines();
-    initReveal();
-    initCountUp();
-    runTerminal();
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  });
 })();

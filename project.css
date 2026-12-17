@@ -1,0 +1,82 @@
+/* Case studies extend the shared warm editorial system. */
+.case-page a { min-height: 44px; min-width: 44px; }
+.case-page .wordmark { display: inline-flex; align-items: center; }
+.case-page .nav-links { gap: clamp(0.7rem, 1.5vw, 1.6rem); }
+.case-back { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.5rem; font-size: 0.9rem; text-decoration: none; color: var(--muted); }
+.case-hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+.case-kicker { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: baseline; margin-bottom: 1.5rem; }
+.case-kicker .section-no { color: var(--faint); }
+.case-hero h1 { max-width: 18ch; font-size: clamp(2.7rem, 7.5vw, 6.7rem); line-height: 1.04; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+.case-hero h1.case-title-long { max-width: 21ch; font-size: clamp(2.65rem, 6vw, 5.4rem); }
+.case-summary { max-width: 55ch; margin-top: 1.5rem; font-size: clamp(1.15rem, 2.25vw, 1.6rem); line-height: 1.5; color: var(--ink-2); }
+.case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; margin-top: 1.8rem; }
+.case-facts { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.case-facts ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
+.case-facts li { padding: 1.5rem 1.5rem 1.5rem 0; }
+.case-facts li + li { border-left: 1px solid var(--rule); padding-left: 1.5rem; }
+.case-facts b { display: block; font-family: var(--serif); font-size: clamp(1.35rem, 2.5vw, 1.85rem); font-weight: 500; line-height: 1.25; color: var(--ink); }
+.case-facts span { display: block; margin-top: 0.55rem; max-width: 32ch; color: var(--muted); font-size: 0.9rem; }
+.case-section { padding: clamp(3rem, 6vw, 5rem) 0 0; }
+.case-section-head { display: flex; gap: 1.1rem; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 1rem; margin-bottom: 1.8rem; }
+.case-section-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.65rem); line-height: 1.15; }
+.case-intro { max-width: 66ch; color: var(--muted); margin-bottom: 2rem; }
+.case-shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
+.case-shots figure { min-width: 0; margin: 0; }
+.case-shots img { width: 100%; height: auto; border: 1px solid var(--rule-strong); background: var(--bg-raised); }
+.case-shots figcaption { margin-top: 0.85rem; max-width: 75ch; font-size: 0.9rem; color: var(--muted); }
+.case-shots figcaption a { display: inline-flex; align-items: center; }
+.case-shots.phones { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.case-shots.workspace { grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); }
+.case-shots.pairing { grid-template-columns: minmax(0, 2.8fr) minmax(0, 1fr); }
+.case-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 5vw, 5rem); }
+.case-feature { border-top: 1px solid var(--rule); padding: 1.4rem 0 1.7rem; }
+.case-feature h3 { font-size: 1.4rem; line-height: 1.25; margin-bottom: 0.65rem; }
+.case-feature p { max-width: 55ch; color: var(--muted); font-size: 1rem; }
+.case-stack { display: flex; flex-wrap: wrap; gap: 0 2rem; list-style: none; }
+.case-stack li { padding: 0.65rem 0; border-bottom: 1px solid var(--rule-strong); color: var(--ink-2); }
+.case-examples p { max-width: 68ch; color: var(--muted); }
+.case-examples pre { max-width: 100%; margin: 1.5rem 0; padding: 1.5rem; border: 1px solid var(--rule); background: var(--bg-raised); overflow-x: auto; font-family: var(--mono); font-size: 0.83rem; line-height: 1.8; }
+.case-cta { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr); gap: 1.5rem 4rem; padding: clamp(2rem, 5vw, 3.5rem) 0; margin-top: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+.case-cta h2 { font-size: clamp(1.9rem, 3.5vw, 2.65rem); line-height: 1.15; }
+.case-cta p { max-width: 63ch; color: var(--muted); }
+.case-navigation { padding: 3rem 0 4rem; }
+.case-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.8rem 2rem; padding: 1.6rem 0; border-bottom: 1px solid var(--rule-strong); text-decoration: none; }
+.case-next .eyebrow { grid-column: 1 / -1; color: var(--muted); }
+.case-next-title { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 3.4rem); color: var(--ink); line-height: 1.2; overflow-wrap: anywhere; }
+.case-next-arrow { font-size: 2rem; color: var(--accent); align-self: center; }
+.case-next:hover .case-next-title { color: var(--accent-ink); }
+.case-more { margin-top: 2rem; }
+.case-more summary { display: flex; align-items: center; min-height: 44px; width: fit-content; padding: 0.5rem 1rem 0.5rem 0; cursor: pointer; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.case-more summary::after { content: "+"; margin-left: 0.8rem; color: var(--accent); }
+.case-more[open] summary::after { content: "−"; }
+.case-more ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; margin-top: 0.75rem; list-style: none; }
+.case-more a { display: flex; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; font-size: 0.95rem; }
+.case-page .footer-inner > p { align-self: center; }
+@media (min-width: 801px) and (max-width: 1060px) {
+  .case-page .nav { gap: 1rem; }
+  .case-page .wordmark { font-size: 1rem; }
+  .case-page .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+}
+@media (max-width: 800px) {
+  .case-page .nav { gap: 0.5rem; }
+  .case-page .nav-links { gap: 0; }
+  .case-facts ul { grid-template-columns: 1fr; }
+  .case-facts li, .case-facts li + li { padding: 1.2rem 0; border-left: 0; }
+  .case-facts li + li { border-top: 1px solid var(--rule); }
+  .case-facts span { max-width: none; }
+  .case-shots.phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-features, .case-cta { grid-template-columns: 1fr; }
+  .case-cta { gap: 1.2rem; }
+}
+@media (max-width: 480px) {
+  .case-page .wordmark { font-size: 0.94rem; }
+  .case-page .menu-btn { padding: 0.4rem 0.6rem; }
+  .case-shots.workspace, .case-shots.pairing, .case-more ul { grid-template-columns: minmax(0, 1fr); }
+  .case-shots.workspace figure:last-child { max-width: 22rem; }
+  .case-shots.pairing figure:last-child { max-width: 15rem; }
+  .case-shots.phones { gap: 1rem; }
+  .case-shots.phones figcaption { font-size: 0.8rem; }
+  .case-actions { align-items: stretch; }
+  .case-actions .btn { width: 100%; }
+  .case-examples pre { padding: 1rem; }
+}
