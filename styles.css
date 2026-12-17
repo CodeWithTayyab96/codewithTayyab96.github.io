@@ -73,6 +73,11 @@ ul, ol { margin: 0; padding: 0; }
   position: sticky; top: 0; z-index: 30;
   background: var(--bg);
   border-bottom: 1px solid var(--rule);
+  transition: background-color 260ms var(--ease-soft), border-bottom-color 260ms var(--ease-soft);
+}
+.site-head.is-scrolled {
+  background: var(--bg-raised);
+  border-bottom-color: var(--rule-strong);
 }
 .nav {
   min-height: 4.5rem;
@@ -89,8 +94,14 @@ ul, ol { margin: 0; padding: 0; }
   font-size: 0.94rem;
 }
 .nav-links a {
+  position: relative;
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px;
   color: var(--ink-2); text-decoration: none;
+}
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 7px; height: 1px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform 340ms var(--ease);
 }
 .nav-links a:hover { color: var(--accent-ink); }
 .nav-contact {
@@ -197,15 +208,22 @@ section { padding: var(--section) 0 0.5rem; }
   min-height: 46px; padding: 0.65rem 1.25rem;
   font-size: 0.95rem; font-weight: 600; text-decoration: none;
   border: 1px solid var(--rule-strong); color: var(--ink);
-  transition: border-color 160ms var(--ease-soft), color 160ms var(--ease-soft), background-color 160ms var(--ease-soft);
+  transition: border-color 180ms var(--ease-soft), color 180ms var(--ease-soft), background-color 180ms var(--ease-soft), transform 220ms var(--ease);
 }
 .btn:hover { border-color: var(--accent); color: var(--accent-ink); text-decoration: none; }
 .btn-solid { background: var(--accent); border-color: var(--accent); color: var(--accent-deep); }
 .btn-solid:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--accent-deep); }
 .text-link {
+  position: relative;
   display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px;
   font-weight: 600; font-size: 0.95rem;
   text-decoration: none; border-bottom: 1px solid var(--rule-strong); padding-bottom: 2px;
+}
+.text-link::after,
+.project-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform 360ms var(--ease);
 }
 .text-link:hover { border-bottom-color: var(--accent); }
 .ext { white-space: nowrap; }
@@ -251,6 +269,7 @@ section { padding: var(--section) 0 0.5rem; }
 .project-index {
   font-family: var(--serif); font-size: 1.25rem; color: var(--accent);
   line-height: 1.2; padding-top: 0.15rem; font-variant-numeric: tabular-nums;
+  transition: color 260ms var(--ease-soft), transform 360ms var(--ease);
 }
 .project-main { min-width: 0; }
 .project-kicker {
@@ -278,6 +297,7 @@ section { padding: var(--section) 0 0.5rem; }
   font-size: 0.93rem; font-weight: 600;
 }
 .project-links a {
+  position: relative;
   display: inline-flex; align-items: center; min-height: 44px;
   text-decoration: none; border-bottom: 1px solid var(--rule-strong); padding-bottom: 1px;
 }
@@ -291,9 +311,8 @@ section { padding: var(--section) 0 0.5rem; }
 }
 .shot-frame img {
   width: 100%; height: auto; display: block;
-  transition: transform 700ms var(--ease);
+  transition: transform 900ms var(--ease);
 }
-.shot-frame:hover img { transform: scale(1.015); }
 .project-visual .shot-frame img {
   aspect-ratio: 16 / 10; object-fit: cover; object-position: top center;
 }
@@ -451,10 +470,65 @@ select {
 .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
 
 /* ---------- motion ----------
-   Content is always visible; script.js adds short Web Animations on entry.
-   Headline lines are real blocks, so the line reveal moves a layout line. */
+   No-JS and reduced-motion visitors always see the finished page.
+   script.js adds .motion-ready only when motion is allowed, and that
+   class alone applies the hidden starting states below. */
 .line-reveal > span { display: block; overflow: hidden; padding-bottom: 0.09em; margin-bottom: -0.09em; }
 .line-reveal > span > span { display: block; }
+
+.motion-ready .reveal,
+.motion-ready .intro-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 750ms var(--ease), transform 800ms var(--ease);
+}
+.motion-ready .intro-reveal { transform: translateY(22px); }
+.motion-ready .reveal.is-inview,
+.motion-ready .intro-reveal.is-inview {
+  opacity: 1;
+  transform: none;
+}
+
+.motion-ready .line-reveal > span > span {
+  transform: translateY(110%);
+  transition: transform 900ms var(--ease);
+}
+.motion-ready .line-reveal.is-inview > span > span { transform: none; }
+
+.motion-ready .shot-frame {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 900ms var(--ease);
+}
+.motion-ready .shot-frame.is-inview { clip-path: inset(0 0 0 0); }
+.motion-ready .shot-frame img { transform: scale(1.08); }
+.motion-ready .shot-frame.is-inview img { transform: scale(1); }
+
+.motion-ready .case-shots figure img {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.06);
+  transition: clip-path 900ms var(--ease), transform 900ms var(--ease);
+}
+.motion-ready .case-shots figure.is-inview img {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+
+.case-next-arrow { transition: transform 360ms var(--ease); }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover::after,
+  .text-link:hover::after,
+  .project-links a:hover::after { transform: scaleX(1); }
+  .btn:hover { transform: translateY(-1px); }
+  .project:hover .project-index {
+    color: var(--accent-ink);
+    transform: translateX(4px);
+  }
+  .project:hover .shot-frame.is-inview img,
+  .shot-frame.is-inview:hover img { transform: scale(1.035); }
+  .case-shots figure.is-inview:hover img { transform: scale(1.02); }
+  .case-next:hover .case-next-arrow { transform: translate(4px, -4px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -465,10 +539,15 @@ select {
     transition-duration: 0.001ms !important;
     transition-delay: 0ms !important;
   }
-  .reveal, .reveal-stagger > *, .line-reveal > span > span {
+  .reveal, .intro-reveal, .reveal-stagger > *, .line-reveal > span > span {
     opacity: 1 !important; transform: none !important;
   }
-  .shot-frame:hover img { transform: none; }
+  .shot-frame, .shot-frame img, .case-shots figure img {
+    clip-path: none !important; transform: none !important;
+  }
+  .nav-links a::after, .text-link::after, .project-links a::after {
+    transform: none !important;
+  }
 }
 
 /* ---------- responsive ---------- */
