@@ -25,9 +25,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css">
-  <link rel="stylesheet" href="../../project.css">
-  <script src="../../script.js" defer></script>
+  <script>(function(){try{var t=localStorage.getItem('portfolio-theme');if(['warm-clay','deep-space','ink-paper','emerald-terminal'].indexOf(t)>-1){document.documentElement.setAttribute('data-theme',t);}}catch(e){}document.documentElement.classList.add('js');})();</script>
+  <link rel="stylesheet" href="../../styles.css?v=20261217">
+  <link rel="stylesheet" href="../../project.css?v=20261217">
+  <script src="../../script.js?v=20261217" defer></script>
   <noscript>
     <style>
       @media (max-width: 800px) {
@@ -53,6 +54,13 @@
         <a href="../../#feedback">Feedback</a>
         <a href="../../#contact" class="nav-contact">Contact</a>
       </nav>
+      <div class="theme-picker" role="group" aria-label="Colour theme">
+        <span class="theme-name" aria-hidden="true">Warm Clay</span>
+        <button class="theme-dot" type="button" data-theme-choice="warm-clay" aria-pressed="true" aria-label="Warm Clay theme" title="Warm Clay"><i aria-hidden="true"></i></button>
+        <button class="theme-dot" type="button" data-theme-choice="deep-space" aria-pressed="false" aria-label="Deep Space theme" title="Deep Space"><i aria-hidden="true"></i></button>
+        <button class="theme-dot" type="button" data-theme-choice="ink-paper" aria-pressed="false" aria-label="Ink and Paper theme" title="Ink and Paper"><i aria-hidden="true"></i></button>
+        <button class="theme-dot" type="button" data-theme-choice="emerald-terminal" aria-pressed="false" aria-label="Emerald Terminal theme" title="Emerald Terminal"><i aria-hidden="true"></i></button>
+      </div>
     </div>
   </header>
   <main class="wrap" id="main" tabindex="-1">

@@ -18,6 +18,10 @@
   --accent: #d97a4f;
   --accent-ink: #e89a70;
   --accent-deep: #1a120c;
+  --selection: #4a3222;
+  --accent-glow: rgba(217, 122, 79, 0.16);
+  --error: #e6a08e;
+  color-scheme: dark;
 
   --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --sans: "Hanken Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
@@ -29,6 +33,60 @@
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ---------- themes ----------
+   Warm Clay above is the default identity. The picker in the header sets
+   data-theme on <html>; the choice is remembered in localStorage. */
+:root[data-theme="deep-space"] {
+  --bg: #070b14; --bg-raised: #0d1524; --bg-quiet: #0a101d;
+  --ink: #e9eff8; --ink-2: #c4d0e0; --muted: #97a7bd; --faint: #8296ae;
+  --rule: #1e2a42; --rule-strong: #35496b;
+  --accent: #6ea8fe; --accent-ink: #a9c8ff; --accent-deep: #06101f;
+  --selection: #1d3357; --accent-glow: rgba(110, 168, 254, 0.18); --error: #f0a3a3;
+}
+:root[data-theme="ink-paper"] {
+  --bg: #f4efe6; --bg-raised: #ece3d3; --bg-quiet: #efe8da;
+  --ink: #211a13; --ink-2: #3d342a; --muted: #5b5041; --faint: #6d6050;
+  --rule: #d9cfbc; --rule-strong: #b0a086;
+  --accent: #b3542e; --accent-ink: #96421f; --accent-deep: #fff7ec;
+  --selection: #e6d2b8; --accent-glow: rgba(179, 84, 46, 0.18); --error: #a83226;
+  color-scheme: light;
+}
+:root[data-theme="emerald-terminal"] {
+  --bg: #06110c; --bg-raised: #0a1a12; --bg-quiet: #08160f;
+  --ink: #e3f3e8; --ink-2: #bdd9c7; --muted: #92b59e; --faint: #7a9e88;
+  --rule: #173527; --rule-strong: #2a5a41;
+  --accent: #34d399; --accent-ink: #6ee7a8; --accent-deep: #04120a;
+  --selection: #14402a; --accent-glow: rgba(52, 211, 153, 0.18); --error: #f0a3a3;
+}
+body, .site-head { transition: background-color 320ms var(--ease-soft), color 320ms var(--ease-soft), border-color 320ms var(--ease-soft); }
+
+/* ---------- theme picker ---------- */
+.theme-picker { display: none; align-items: center; gap: 0.15rem; flex: none; }
+html.js .theme-picker { display: flex; }
+.theme-name { margin-right: 0.45rem; font-size: 0.82rem; color: var(--faint); white-space: nowrap; }
+.theme-dot {
+  width: 34px; height: 44px; padding: 0; display: grid; place-items: center;
+  background: none; border: 0; cursor: pointer;
+}
+.theme-dot i {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease-soft);
+}
+.theme-dot:hover i { transform: scale(1.18); }
+.theme-dot[aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent); }
+.theme-dot[data-theme-choice="warm-clay"] i { background: linear-gradient(135deg, #100e0c 55%, #d97a4f 55%); }
+.theme-dot[data-theme-choice="deep-space"] i { background: linear-gradient(135deg, #070b14 55%, #6ea8fe 55%); }
+.theme-dot[data-theme-choice="ink-paper"] i { background: linear-gradient(135deg, #f4efe6 55%, #b3542e 55%); }
+.theme-dot[data-theme-choice="emerald-terminal"] i { background: linear-gradient(135deg, #06110c 55%, #34d399 55%); }
+@media (max-width: 1120px) { .theme-name { display: none; } }
+@media (max-width: 800px) {
+  .theme-picker { margin-left: auto; }
+  .menu-btn { margin-left: 0.4rem; }
+  .theme-dot { width: 30px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -45,7 +103,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-::selection { background: #4a3222; color: var(--ink); }
+::selection { background: var(--selection); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 1px; }
 h1, h2, h3, h4 { margin: 0; color: var(--ink); font-family: var(--serif); font-weight: 560; letter-spacing: -0.015em; text-wrap: balance; }
 p { margin: 0; }
@@ -166,7 +224,7 @@ section { padding: var(--section) 0 0.5rem; }
 }
 .status-dot {
   width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(217, 122, 79, 0.16);
+  box-shadow: 0 0 0 3px var(--accent-glow);
 }
 .hero h1 {
   font-size: clamp(2.9rem, 10vw, 8.4rem);
@@ -429,7 +487,7 @@ select {
 .submit:hover:not(:disabled) { background: var(--accent-ink); border-color: var(--accent-ink); }
 .submit:disabled { opacity: 0.55; cursor: not-allowed; }
 .status { min-height: 1.4em; margin-top: 0.7rem; font-size: 0.9rem; color: var(--accent-ink); }
-.status.error { color: #e6a08e; }
+.status.error { color: var(--error); }
 .comments { list-style: none; margin-top: 0.6rem; }
 .comments li { padding: 1.15rem 0; border-bottom: 1px solid var(--rule); }
 .comments .who { font-weight: 600; color: var(--ink); }
@@ -495,13 +553,16 @@ select {
 }
 .motion-ready .line-reveal.is-inview > span > span { transform: none; }
 
-.motion-ready .shot-frame {
+/* The wipe clips the image, never the frame itself: a fully clipped
+   frame has zero intersection area, so IntersectionObserver never
+   fires for it and the screenshot stays blank. */
+.motion-ready .shot-frame img {
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 900ms var(--ease);
+  transform: scale(1.08);
+  transition: clip-path 900ms var(--ease), transform 900ms var(--ease);
 }
-.motion-ready .shot-frame.is-inview { clip-path: inset(0 0 0 0); }
-.motion-ready .shot-frame img { transform: scale(1.08); }
-.motion-ready .shot-frame.is-inview img { transform: scale(1); }
+.motion-ready .shot-frame.is-inview img,
+.motion-ready .shot-frame.shot-missing img { clip-path: inset(0 0 0 0); transform: scale(1); }
 
 .motion-ready .case-shots figure img {
   clip-path: inset(0 0 100% 0);
