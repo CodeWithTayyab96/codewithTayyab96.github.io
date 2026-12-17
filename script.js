@@ -41,6 +41,40 @@
     });
   }
 
+
+  /* Theme picker. Runs before the reduced-motion return below so the
+     choice works for every visitor. The matching inline script in each
+     page head applies the saved theme before first paint. */
+  var THEMES = {
+    'warm-clay': { name: 'Warm Clay', bar: '#100e0c' },
+    'deep-space': { name: 'Deep Space', bar: '#070b14' },
+    'ink-paper': { name: 'Ink and Paper', bar: '#f4efe6' },
+    'emerald-terminal': { name: 'Emerald Terminal', bar: '#06110c' }
+  };
+  function applyTheme(key, save) {
+    if (!THEMES[key]) key = 'warm-clay';
+    document.documentElement.setAttribute('data-theme', key);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEMES[key].bar);
+    document.querySelectorAll('[data-theme-choice]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-choice') === key));
+    });
+    var label = document.querySelector('.theme-name');
+    if (label) label.textContent = THEMES[key].name;
+    if (save) {
+      try { localStorage.setItem('portfolio-theme', key); } catch (e) { /* private mode */ }
+    }
+  }
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'warm-clay', false);
+  document.querySelectorAll('[data-theme-choice]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyTheme(btn.getAttribute('data-theme-choice'), true);
+    });
+  });
+  window.addEventListener('storage', function (event) {
+    if (event.key === 'portfolio-theme') applyTheme(event.newValue, false);
+  });
+
   if (reduced.matches || !('IntersectionObserver' in window)) return;
 
   var root = document.documentElement;
@@ -203,11 +237,39 @@
         reveal(el, delay);
       });
   }, {
-    threshold: 0.01,
-    rootMargin: '0px 0px -8% 0px'
+    threshold: 0,
+    rootMargin: '0px 0px 12% 0px'
   });
 
   targets.forEach(function (el) { observer.observe(el); });
+
+
+  /* Safety net: project screenshots must never stay clipped blank. If an
+     observer callback is missed (fast scroll, restored position, anchor
+     jump), anything in or near the viewport is revealed on scroll and on
+     a short timer. A frame whose image failed to load is unclipped at
+     once so its border and alt text show instead of empty space. */
+  document.querySelectorAll('.shot-frame img, .case-shots img').forEach(function (img) {
+    function markMissing() {
+      var frame = img.closest('.shot-frame, figure');
+      if (frame) frame.classList.add('is-inview', 'shot-missing');
+    }
+    if (img.complete && img.naturalWidth === 0) markMissing();
+    img.addEventListener('error', markMissing);
+  });
+  function revealNearViewport() {
+    targets.forEach(function (el) {
+      if (el.classList.contains('is-inview')) return;
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.12 && rect.bottom > -window.innerHeight * 0.25) {
+        observer.unobserve(el);
+        reveal(el, 0);
+      }
+    });
+  }
+  window.addEventListener('scroll', revealNearViewport, { passive: true });
+  window.setTimeout(revealNearViewport, 1200);
+  window.setTimeout(revealNearViewport, 3000);
 
   reduced.addEventListener('change', function (event) {
     if (!event.matches) return;
