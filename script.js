@@ -238,7 +238,7 @@
       });
   }, {
     threshold: 0,
-    rootMargin: '0px 0px 12% 0px'
+    rootMargin: '0px 0px -8% 0px'
   });
 
   targets.forEach(function (el) { observer.observe(el); });
@@ -261,7 +261,13 @@
     targets.forEach(function (el) {
       if (el.classList.contains('is-inview')) return;
       var rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 1.12 && rect.bottom > -window.innerHeight * 0.25) {
+      /* Only rescue what is already on screen or already passed. Revealing
+         elements below the fold here would finish their animation before
+         the visitor ever sees it, which reads as no animation at all. */
+      var passed = rect.bottom < 0;
+      var shotOnScreen = (el.classList.contains('shot-frame') || el.tagName === 'FIGURE') &&
+        rect.top < window.innerHeight && rect.bottom > 0;
+      if (passed || shotOnScreen) {
         observer.unobserve(el);
         reveal(el, 0);
       }

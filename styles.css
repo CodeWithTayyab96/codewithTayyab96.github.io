@@ -550,8 +550,8 @@ select {
 .motion-ready .reveal,
 .motion-ready .intro-reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 750ms var(--ease), transform 800ms var(--ease);
+  transform: translateY(36px);
+  transition: opacity 950ms var(--ease), transform 1000ms var(--ease);
 }
 .motion-ready .intro-reveal { transform: translateY(22px); }
 .motion-ready .reveal.is-inview,
@@ -572,7 +572,7 @@ select {
 .motion-ready .shot-frame img {
   clip-path: inset(0 0 100% 0);
   transform: scale(1.08);
-  transition: clip-path 900ms var(--ease), transform 900ms var(--ease);
+  transition: clip-path 1100ms var(--ease), transform 1100ms var(--ease);
 }
 .motion-ready .shot-frame.is-inview img,
 .motion-ready .shot-frame.shot-missing img { clip-path: inset(0 0 0 0); transform: scale(1); }
@@ -580,7 +580,7 @@ select {
 .motion-ready .case-shots figure img {
   clip-path: inset(0 0 100% 0);
   transform: scale(1.06);
-  transition: clip-path 900ms var(--ease), transform 900ms var(--ease);
+  transition: clip-path 1100ms var(--ease), transform 1100ms var(--ease);
 }
 .motion-ready .case-shots figure.is-inview img {
   clip-path: inset(0 0 0 0);
