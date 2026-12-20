@@ -40,13 +40,21 @@
 /* ---------- themes ----------
    Warm Clay above is the default identity. The picker in the header sets
    data-theme on <html>; the choice is remembered in localStorage. */
+:root[data-theme="warm-clay"] {
+  --bg: #100e0c; --bg-raised: #171410; --bg-quiet: #14110e;
+  --ink: #ece5d8; --ink-2: #c9c0ae; --muted: #a99d8a; --faint: #968b76;
+  --rule: #2c2620; --rule-strong: #443b31;
+  --accent: #d97a4f; --accent-ink: #e89a70; --accent-deep: #1a120c;
+  --selection: #4a3222; --accent-glow: rgba(217, 122, 79, 0.16); --error: #e6a08e;
+  --control: #75654f; color-scheme: dark;
+}
 :root[data-theme="deep-space"] {
   --bg: #070b14; --bg-raised: #0d1524; --bg-quiet: #0a101d;
   --ink: #e9eff8; --ink-2: #c4d0e0; --muted: #97a7bd; --faint: #8296ae;
   --rule: #1e2a42; --rule-strong: #35496b;
   --accent: #6ea8fe; --accent-ink: #a9c8ff; --accent-deep: #06101f;
   --selection: #1d3357; --accent-glow: rgba(110, 168, 254, 0.18); --error: #f0a3a3;
-  --control: #4a6591;
+  --control: #4a6591; color-scheme: dark;
 }
 :root[data-theme="ink-paper"] {
   --bg: #f4efe6; --bg-raised: #ece3d3; --bg-quiet: #efe8da;
@@ -63,7 +71,7 @@
   --rule: #173527; --rule-strong: #2a5a41;
   --accent: #34d399; --accent-ink: #6ee7a8; --accent-deep: #04120a;
   --selection: #14402a; --accent-glow: rgba(52, 211, 153, 0.18); --error: #f0a3a3;
-  --control: #3a7d5b;
+  --control: #3a7d5b; color-scheme: dark;
 }
 body, .site-head { transition: background-color 320ms var(--ease-soft), color 320ms var(--ease-soft), border-color 320ms var(--ease-soft); }
 
@@ -164,11 +172,8 @@ ul, ol { margin: 0; padding: 0; }
   transition: transform 340ms var(--ease);
 }
 .nav-links a:hover { color: var(--accent-ink); }
-.nav-contact {
-  color: var(--accent-ink) !important;
-  text-decoration: underline !important; text-decoration-color: var(--rule-strong) !important;
-}
-.nav-contact:hover { text-decoration-color: var(--accent) !important; }
+.nav-contact { color: var(--accent-ink) !important; }
+.nav-contact:hover, .nav-contact:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 .menu-btn {
   display: none; align-items: center; gap: 0.55rem;
   margin-left: auto; min-height: 44px; padding: 0.4rem 0.8rem;
@@ -233,7 +238,7 @@ section[tabindex="-1"]:focus { outline: none; }
   padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule);
   margin-bottom: 0.25rem;
 }
-.section-head h2 { font-size: clamp(1.85rem, 4vw, 2.7rem); line-height: 1.05; }
+.section-head h2 { font-size: clamp(1.85rem, 4vw, 2.7rem); line-height: 1.14; padding-bottom: 0.08em; }
 .section-head .section-no { flex: none; padding-bottom: 0.25rem; }
 .section-intro { margin: 1.35rem 0 0; max-width: 58ch; color: var(--muted); }
 .section-head + .section-intro + * { margin-top: 2.2rem; }
@@ -251,7 +256,7 @@ section[tabindex="-1"]:focus { outline: none; }
 }
 .hero h1 {
   font-size: clamp(2.9rem, 10vw, 8.4rem);
-  line-height: 0.95; letter-spacing: -0.035em;
+  line-height: 1.04; letter-spacing: -0.035em;
   max-width: 11ch;
 }
 .hero h1 em { font-style: italic; color: var(--accent-ink); }
@@ -557,7 +562,7 @@ select {
    No-JS and reduced-motion visitors always see the finished page.
    script.js adds .motion-ready only when motion is allowed, and that
    class alone applies the hidden starting states below. */
-.line-reveal > span { display: block; overflow: hidden; padding-bottom: 0.09em; margin-bottom: -0.09em; }
+.line-reveal > span { display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; }
 .line-reveal > span > span { display: block; }
 
 .motion-ready .reveal,

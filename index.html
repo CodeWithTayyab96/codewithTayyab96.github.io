@@ -28,9 +28,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Muhammad Tayyab Imran","jobTitle":"Android Developer, Web Developer, AI Tools Builder","description":"Builds Android apps, web apps, WhatsApp bots, APIs and AI tools.","address":{"@type":"PostalAddress","addressLocality":"Shahkot","addressRegion":"Punjab","addressCountry":"PK"},"affiliation":{"@type":"CollegeOrUniversity","name":"The University of Faisalabad"},"url":"https://tayyabimran.cv/","sameAs":["https://github.com/CodeWithTayyab96","https://www.linkedin.com/in/tayyab-imran-dev","https://tayyabuzone.gumroad.com/","https://tayyabimran.cv"]}
 </script>
-<script>(function(){try{var t=localStorage.getItem('portfolio-theme');if(['warm-clay','deep-space','ink-paper','emerald-terminal'].indexOf(t)>-1){document.documentElement.setAttribute('data-theme',t);}}catch(e){}document.documentElement.classList.add('js');})();</script>
-<link rel="stylesheet" href="styles.css?v=20261220c">
-<script src="script.js?v=20261220c" defer></script>
+<script>(function(){var t='warm-clay';try{var s=localStorage.getItem('portfolio-theme');if(['warm-clay','deep-space','ink-paper','emerald-terminal'].indexOf(s)>-1)t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('js');})();</script>
+<link rel="stylesheet" href="styles.css?v=20261220d">
+<script src="script.js?v=20261220d" defer></script>
 <noscript><style>.menu-btn{display:none}.nav{flex-wrap:wrap;padding-block:.8rem}.nav-links{display:flex;position:static;flex-wrap:wrap;flex-direction:row;width:100%;padding:0;border:0;gap:0 1rem}.nav-links a{border:0;font-size:.9rem}form .submit,.like-btn,.stars{display:none}.big-count{display:none}</style></noscript>
 </head>
 <body>
@@ -259,8 +259,8 @@
       <div class="fb reveal">
         <h3>Show some love</h3>
         <p>If the work looks useful, tap the button. Your feedback helps me improve the work.</p>
-        <div class="big-count" id="like-count">Loading</div>
-        <p class="form-note" id="like-label">likes so far</p>
+        <div class="big-count" id="like-count" aria-label="Likes loading">&#8230;</div>
+        <p class="form-note" id="like-label">loading likes</p>
         <button class="like-btn" id="like-btn" type="button" aria-pressed="false"><span id="like-btn-text">Like this portfolio</span></button>
         <p class="status" id="like-status" role="status"></p>
       </div>
@@ -274,8 +274,8 @@
           <button class="star" type="button" data-stars="4" aria-label="4 stars">&#9733;</button>
           <button class="star" type="button" data-stars="5" aria-label="5 stars">&#9733;</button>
         </div>
-        <div class="big-count" id="rating-avg">Loading</div>
-        <p class="form-note" id="rating-label">shared visitor ratings</p>
+        <div class="big-count" id="rating-avg" aria-label="Rating loading">&#8230;</div>
+        <p class="form-note" id="rating-label">loading ratings</p>
         <p class="status" id="rate-status" role="status"></p>
       </div>
     </div>
@@ -295,7 +295,7 @@
     </div>
     <h3 class="comments-heading">Recent comments</h3>
     <ul class="comments" id="comments"></ul>
-    <p class="empty-note" id="comments-empty">No comments yet. Yours could be the first.</p>
+    <p class="empty-note" id="comments-empty" hidden>Loading comments.</p>
     <p class="fb-note" id="feedback-note" hidden>Feedback is temporarily unavailable. Please email tayyabuq1@gmail.com.</p>
   </section>
   <section id="contact" class="contact">
