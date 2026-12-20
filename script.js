@@ -51,6 +51,7 @@
     'ink-paper': { name: 'Ink and Paper', bar: '#f4efe6' },
     'emerald-terminal': { name: 'Emerald Terminal', bar: '#06110c' }
   };
+  var THEME_KEYS = Object.keys(THEMES);
   function applyTheme(key, save) {
     if (!THEMES[key]) key = 'warm-clay';
     document.documentElement.setAttribute('data-theme', key);
@@ -58,6 +59,11 @@
     if (meta) meta.setAttribute('content', THEMES[key].bar);
     document.querySelectorAll('[data-theme-choice]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-choice') === key));
+    });
+    document.querySelectorAll('.theme-cycle').forEach(function (btn) {
+      btn.setAttribute('data-current', key);
+      btn.setAttribute('aria-label', 'Change colour theme, current theme ' + THEMES[key].name);
+      btn.setAttribute('title', 'Theme: ' + THEMES[key].name + ', click to change');
     });
     var label = document.querySelector('.theme-name');
     if (label) label.textContent = THEMES[key].name;
@@ -69,6 +75,13 @@
   document.querySelectorAll('[data-theme-choice]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       applyTheme(btn.getAttribute('data-theme-choice'), true);
+    });
+  });
+  document.querySelectorAll('.theme-cycle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var current = document.documentElement.getAttribute('data-theme') || 'warm-clay';
+      var next = THEME_KEYS[(THEME_KEYS.indexOf(current) + 1) % THEME_KEYS.length];
+      applyTheme(next, true);
     });
   });
   window.addEventListener('storage', function (event) {

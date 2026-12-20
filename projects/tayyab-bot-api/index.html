@@ -26,9 +26,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('portfolio-theme');if(['warm-clay','deep-space','ink-paper','emerald-terminal'].indexOf(t)>-1){document.documentElement.setAttribute('data-theme',t);}}catch(e){}document.documentElement.classList.add('js');})();</script>
-  <link rel="stylesheet" href="../../styles.css?v=20261220b">
-  <link rel="stylesheet" href="../../project.css?v=20261220b">
-  <script src="../../script.js?v=20261220b" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=20261220c">
+  <link rel="stylesheet" href="../../project.css?v=20261220c">
+  <script src="../../script.js?v=20261220c" defer></script>
   <noscript>
     <style>
       @media (max-width: 800px) {
@@ -44,7 +44,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap nav">
-      <a class="wordmark" href="../../">Muhammad Tayyab Imran</a>
+      <a class="wordmark" href="../../"><span class="wordmark-full">Muhammad Tayyab Imran</span><span class="wordmark-short">Tayyab Imran</span></a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span></button>
       <nav class="nav-links" id="nav-links" aria-label="Portfolio sections">
         <a href="../../#services">Services</a>
@@ -60,6 +60,7 @@
         <button class="theme-dot" type="button" data-theme-choice="deep-space" aria-pressed="false" aria-label="Deep Space theme" title="Deep Space"><i aria-hidden="true"></i></button>
         <button class="theme-dot" type="button" data-theme-choice="ink-paper" aria-pressed="false" aria-label="Ink and Paper theme" title="Ink and Paper"><i aria-hidden="true"></i></button>
         <button class="theme-dot" type="button" data-theme-choice="emerald-terminal" aria-pressed="false" aria-label="Emerald Terminal theme" title="Emerald Terminal"><i aria-hidden="true"></i></button>
+        <button class="theme-cycle" type="button" data-current="warm-clay" aria-label="Change colour theme, current theme Warm Clay"><i aria-hidden="true"></i></button>
       </div>
     </div>
   </header>
@@ -110,7 +111,7 @@ GET https://tayyab-bot-api.tayyab03417.workers.dev/api/download?url=&lt;media li
       <div><p>Every endpoint takes the demo key tayyab, so you can test a real request before wiring it into a bot.</p><div class="case-actions"><a class="btn btn-solid" href="https://tayyab-bot-api.tayyab03417.workers.dev">Open the live API</a><a class="btn" href="https://github.com/CodeWithTayyab96/tayyab-bot-api">GitHub repository</a></div></div>
     </section>
     <nav class="case-navigation" aria-label="Project navigation">
-      <a class="case-next reveal" href="../jarvis/" rel="next"><span class="eyebrow">Next project / 01</span><span class="case-next-title">Jarvis</span><span class="case-next-arrow" aria-hidden="true">↗</span></a>
+      <a class="case-next reveal" href="../healthbridge/" rel="next"><span class="eyebrow">Next project / 07</span><span class="case-next-title">HealthBridge AI</span><span class="case-next-arrow" aria-hidden="true">↗</span></a>
       <details class="case-more"><summary>All projects</summary>
         <ul>
           <li><a href="../jarvis/">Jarvis</a></li>
@@ -118,6 +119,7 @@ GET https://tayyab-bot-api.tayyab03417.workers.dev/api/download?url=&lt;media li
           <li><a href="../neuralchat/">NeuralChat</a></li>
           <li><a href="../optimus-bot/">Optimus-Bot</a></li>
           <li><a href="../free-tools/">Free Tools</a></li>
+          <li><a href="../healthbridge/">HealthBridge AI</a></li>
         </ul>
       </details>
     </nav>

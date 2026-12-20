@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Tayyab Imran, Android and Web Developer</title>
 <meta name="description" content="Muhammad Tayyab Imran builds Android apps, web apps, WhatsApp bots, APIs and AI tools. Live demos of Jarvis, Blood Donation Management, NeuralChat, Optimus-Bot and more. Available for freelance and contract projects.">
+<meta property="og:site_name" content="Muhammad Tayyab Imran">
 <meta property="og:title" content="Muhammad Tayyab Imran, Android and Web Developer">
 <meta property="og:description" content="Live demos of real shipped products: Jarvis for Windows, Blood Donation Management, NeuralChat, Optimus-Bot, free tools and APIs.">
 <meta property="og:type" content="website">
@@ -28,15 +29,15 @@
 {"@context":"https://schema.org","@type":"Person","name":"Muhammad Tayyab Imran","jobTitle":"Android Developer, Web Developer, AI Tools Builder","description":"Builds Android apps, web apps, WhatsApp bots, APIs and AI tools.","address":{"@type":"PostalAddress","addressLocality":"Shahkot","addressRegion":"Punjab","addressCountry":"PK"},"affiliation":{"@type":"CollegeOrUniversity","name":"The University of Faisalabad"},"url":"https://tayyabimran.cv/","sameAs":["https://github.com/CodeWithTayyab96","https://www.linkedin.com/in/tayyab-imran-dev","https://tayyabuzone.gumroad.com/","https://tayyabimran.cv"]}
 </script>
 <script>(function(){try{var t=localStorage.getItem('portfolio-theme');if(['warm-clay','deep-space','ink-paper','emerald-terminal'].indexOf(t)>-1){document.documentElement.setAttribute('data-theme',t);}}catch(e){}document.documentElement.classList.add('js');})();</script>
-<link rel="stylesheet" href="styles.css?v=20261220b">
-<script src="script.js?v=20261220b" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261220c">
+<script src="script.js?v=20261220c" defer></script>
 <noscript><style>.menu-btn{display:none}.nav{flex-wrap:wrap;padding-block:.8rem}.nav-links{display:flex;position:static;flex-wrap:wrap;flex-direction:row;width:100%;padding:0;border:0;gap:0 1rem}.nav-links a{border:0;font-size:.9rem}form .submit,.like-btn,.stars{display:none}.big-count{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#projects">Skip to projects</a>
 <header class="site-head">
   <div class="wrap nav">
-    <a class="wordmark" href="#top">Muhammad Tayyab Imran</a>
+    <a class="wordmark" href="#top"><span class="wordmark-full">Muhammad Tayyab Imran</span><span class="wordmark-short">Tayyab Imran</span></a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <nav class="nav-links" id="nav-links" aria-label="Sections">
       <a href="#projects">Projects</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#feedback">Feedback</a><a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">&#8599;</span></a>
@@ -47,6 +48,7 @@
         <button class="theme-dot" type="button" data-theme-choice="deep-space" aria-pressed="false" aria-label="Deep Space theme" title="Deep Space"><i aria-hidden="true"></i></button>
         <button class="theme-dot" type="button" data-theme-choice="ink-paper" aria-pressed="false" aria-label="Ink and Paper theme" title="Ink and Paper"><i aria-hidden="true"></i></button>
         <button class="theme-dot" type="button" data-theme-choice="emerald-terminal" aria-pressed="false" aria-label="Emerald Terminal theme" title="Emerald Terminal"><i aria-hidden="true"></i></button>
+        <button class="theme-cycle" type="button" data-current="warm-clay" aria-label="Change colour theme, current theme Warm Clay"><i aria-hidden="true"></i></button>
       </div>
   </div>
 </header>
@@ -76,7 +78,7 @@
     <div class="stat"><div class="n" data-count="12">12</div><p>free browser tools</p></div>
     <div class="stat"><div class="n">v1.28</div><p>Blood Donation app release</p></div>
   </div></div>
-  <section id="projects">
+  <section id="projects" tabindex="-1">
     <div class="section-head reveal"><span class="section-no" aria-hidden="true">01</span><h2>Selected work, shipped.</h2></div>
     <p class="section-intro">Seven products across mobile, web and desktop. Open a project to look inside, or try it for yourself.</p>
     <ol class="projects-list">
@@ -467,12 +469,14 @@
 
   likeBtn.addEventListener('click', function () {
     if (liked) return;
+    likeStatus.classList.remove('error');
     if (!configured) { likeStatus.textContent = 'Feedback is being reconnected.'; return; }
     likeBtn.disabled = true;
     insert({ kind: 'like' }).then(function () {
       liked = true;
       try { localStorage.setItem('portfolio-liked', '1'); } catch (e) {}
       paintLiked();
+      likeStatus.classList.remove('error');
       likeStatus.textContent = 'Thank you.';
       loadFeedback();
     }).catch(function () {
@@ -487,12 +491,14 @@
     b.addEventListener('mouseleave', function () { paintStars(rated); });
     b.addEventListener('click', function () {
       var n = Number(b.dataset.stars);
+      rateStatus.classList.remove('error');
       if (!configured) { rateStatus.textContent = 'Feedback is being reconnected.'; return; }
       starBtns.forEach(function (x) { x.disabled = true; });
       insert({ kind: 'rating', rating: n }).then(function () {
         rated = n;
         try { localStorage.setItem('portfolio-rated', String(n)); } catch (e) {}
         paintStars(rated);
+        rateStatus.classList.remove('error');
         rateStatus.textContent = 'Thanks for rating ' + n + ' of 5.';
         loadFeedback();
       }).catch(function () {
@@ -509,11 +515,13 @@
     if (hpInput.value) return; /* honeypot */
     var message = textInput.value.trim();
     if (!message) return;
+    commentStatus.classList.remove('error');
     if (!configured) { commentStatus.textContent = 'Feedback is being reconnected.'; return; }
     commentBtn.disabled = true;
     insert({ kind: 'comment', name: nameInput.value.trim().slice(0, 60), message: message.slice(0, 500) })
       .then(function () {
         textInput.value = '';
+        commentStatus.classList.remove('error');
         commentStatus.textContent = 'Comment posted. Thank you.';
         loadFeedback();
       })

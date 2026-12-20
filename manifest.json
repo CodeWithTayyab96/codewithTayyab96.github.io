@@ -1,9 +1,13 @@
 {
   "name": "Muhammad Tayyab Imran, Software Developer Portfolio",
   "short_name": "Tayyab Imran",
-  "description": "Android Developer, Web Developer, and AI Tools Builder. Live demos including Jarvis, Blood Donation Management, NeuralChat, Optimus-Bot, Free Tools, and tayyab-bot-api.",
+  "description": "Android Developer, Web Developer, and AI Tools Builder. Live demos including Jarvis, Blood Donation Management, NeuralChat, Optimus-Bot, Free Tools, tayyab-bot-api and HealthBridge AI.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#100e0c",
-  "theme_color": "#100e0c"
+  "theme_color": "#100e0c",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
 }
