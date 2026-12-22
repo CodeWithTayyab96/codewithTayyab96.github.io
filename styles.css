@@ -474,7 +474,7 @@ section[tabindex="-1"]:focus { outline: none; }
 .stars { display: flex; gap: 0.1rem; margin-top: 1rem; }
 .star {
   width: 44px; height: 44px; padding: 0; background: none; border: 0;
-  color: var(--rule-strong); font-size: 1.7rem; line-height: 1; cursor: pointer;
+  color: var(--control); font-size: 1.7rem; line-height: 1; cursor: pointer;
 }
 .star:hover, .star.on { color: var(--accent); }
 .star:disabled { cursor: default; }

@@ -26,9 +26,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('portfolio-theme');if(['warm-clay','deep-space','ink-paper','emerald-terminal'].indexOf(t)>-1){document.documentElement.setAttribute('data-theme',t);}}catch(e){}document.documentElement.classList.add('js');})();</script>
-  <link rel="stylesheet" href="../../styles.css?v=20261222a">
-  <link rel="stylesheet" href="../../project.css?v=20261222a">
-  <script src="../../script.js?v=20261222a" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=20261222b">
+  <link rel="stylesheet" href="../../project.css?v=20261222b">
+  <script src="../../script.js?v=20261222b" defer></script>
   <noscript>
     <style>
       @media (max-width: 800px) {
@@ -72,7 +72,7 @@
       <p class="case-summary reveal">A free public API for WhatsApp bots: media downloads, image cards, text to speech, QR codes and tools.</p>
       <div class="case-actions reveal"><a class="btn btn-solid" href="https://tayyab-bot-api.tayyab03417.workers.dev">Open the live API</a><a class="btn" href="https://github.com/CodeWithTayyab96/tayyab-bot-api">GitHub repository</a></div>
     </div>
-    <div class="case-facts reveal" aria-label="Project facts">
+    <div class="case-facts reveal" role="group" aria-label="Project facts">
       <ul><li><b>Free</b><span>demo key included, no signup to try it</span></li><li><b>6 platforms</b><span>YouTube, TikTok, Instagram, Facebook, X and Spotify downloads</span></li><li><b>Edge hosted</b><span>runs on Cloudflare Workers</span></li></ul>
     </div>
     <section class="case-section" aria-labelledby="screens-title">
@@ -107,7 +107,7 @@
     </section>
     <section class="case-section case-examples reveal" aria-labelledby="examples-title"><div class="case-section-head"><span class="section-no" aria-hidden="true">05</span><h2 id="examples-title">Example requests</h2></div>
     <p>Plain GET requests with the demo key. Paste one into a browser or call it from any bot.</p>
-    <pre tabindex="0" aria-label="Example API requests"><code>GET https://tayyab-bot-api.tayyab03417.workers.dev/api/qr?text=hello&amp;apikey=tayyab
+    <pre tabindex="0" role="region" aria-label="Example API requests"><code>GET https://tayyab-bot-api.tayyab03417.workers.dev/api/qr?text=hello&amp;apikey=tayyab
 
 GET https://tayyab-bot-api.tayyab03417.workers.dev/api/tools/calc?expr=2*(3%2B4)&amp;apikey=tayyab
 
