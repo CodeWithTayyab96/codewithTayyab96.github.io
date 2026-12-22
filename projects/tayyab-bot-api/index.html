@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#100e0c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23100e0c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23d97a4f' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
   <title>tayyab-bot-api, Muhammad Tayyab Imran</title>
-  <meta name="description" content="tayyab-bot-api by Muhammad Tayyab Imran: free API on Cloudflare Workers for WhatsApp bots, with media downloads, AI chat, image cards, text to speech and QR codes.">
+  <meta name="description" content="tayyab-bot-api by Muhammad Tayyab Imran: free API on Cloudflare Workers for WhatsApp bots, with media downloads, image cards, text to speech, QR codes and tools.">
   <link rel="canonical" href="https://tayyabimran.cv/projects/tayyab-bot-api/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Muhammad Tayyab Imran">
   <meta property="og:title" content="tayyab-bot-api, Muhammad Tayyab Imran">
-  <meta property="og:description" content="A free public API for WhatsApp bots, from downloads to AI chat.">
+  <meta property="og:description" content="A free public API for WhatsApp bots: media downloads, image cards, text to speech, QR codes and tools.">
   <meta property="og:url" content="https://tayyabimran.cv/projects/tayyab-bot-api/">
   <meta property="og:image" content="https://tayyabimran.cv/assets/shots/bot-api-docs.webp">
   <meta property="og:image:width" content="960">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="tayyab-bot-api documentation page listing download and card endpoints">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="tayyab-bot-api, Muhammad Tayyab Imran">
-  <meta name="twitter:description" content="A free public API for WhatsApp bots, from downloads to AI chat.">
+  <meta name="twitter:description" content="A free public API for WhatsApp bots: media downloads, image cards, text to speech, QR codes and tools.">
   <meta name="twitter:image" content="https://tayyabimran.cv/assets/shots/bot-api-docs.webp">
   <meta name="twitter:image:alt" content="tayyab-bot-api documentation page listing download and card endpoints">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@
       <nav class="nav-links" id="nav-links" aria-label="Portfolio sections">
         <a href="../../#services">Services</a>
         <a href="../../#skills">Skills</a>
-        <a href="../../#journey">Journey</a>
+        <a href="../../#training">Training</a>
         <a href="../../#projects">Projects</a>
         <a href="../../#feedback">Feedback</a>
         <a href="../../#contact" class="nav-contact">Contact</a>
@@ -67,9 +67,9 @@
   <main class="wrap" id="main" tabindex="-1">
     <a class="case-back" href="../../#projects"><span aria-hidden="true">←</span> Back to portfolio</a>
     <div class="case-hero">
-      <div class="case-kicker reveal"><p class="eyebrow">Public API, Cloudflare Workers</p><span class="section-no">Project 06 / 07</span></div>
+      <div class="case-kicker reveal"><p class="eyebrow">Public API, Cloudflare Workers</p><span class="section-no">Project 07 / 07</span></div>
       <h1 class="line-reveal"><span><span>tayyab-bot-api</span></span></h1>
-      <p class="case-summary reveal">A free public API for WhatsApp bots, from downloads to AI chat.</p>
+      <p class="case-summary reveal">A free public API for WhatsApp bots: media downloads, image cards, text to speech, QR codes and tools.</p>
       <div class="case-actions reveal"><a class="btn btn-solid" href="https://tayyab-bot-api.tayyab03417.workers.dev">Open the live API</a><a class="btn" href="https://github.com/CodeWithTayyab96/tayyab-bot-api">GitHub repository</a></div>
     </div>
     <div class="case-facts reveal" aria-label="Project facts">
@@ -83,21 +83,29 @@
     </section>
     <section class="case-section" aria-labelledby="features-title">
       <div class="case-section-head reveal"><span class="section-no" aria-hidden="true">02</span><h2 id="features-title">What it does</h2></div>
-      <p class="case-intro reveal">A free API built for WhatsApp bots: media downloads, AI chat, image cards, text to speech, QR codes and tools, one key away.</p>
+      <p class="case-intro reveal">A free API built for WhatsApp bots: media downloads, image cards, text to speech, QR codes and tools, one key away.</p>
       <div class="case-features">
 <div class="case-feature reveal"><h3>Media downloads</h3><p>One universal downloader endpoint for YouTube, TikTok, Instagram, Facebook, X and Spotify links.</p></div>
-<div class="case-feature reveal"><h3>AI chat</h3><p>A chat endpoint bots can call for answers, rewriting and reply drafts.</p></div>
+<div class="case-feature reveal"><h3>Image effects</h3><p>Blur, pixelate, grayscale, circle crop, upscale and meme text endpoints for images.</p></div>
 <div class="case-feature reveal"><h3>Image cards</h3><p>Welcome, goodbye, rank and quote cards generated as images, ready to send in a group.</p></div>
 <div class="case-feature reveal"><h3>Text to speech</h3><p>Turn text into audio with a single request.</p></div>
 <div class="case-feature reveal"><h3>QR codes</h3><p>Generate QR codes as SVG or PNG from any text or link.</p></div>
 <div class="case-feature reveal"><h3>Tools</h3><p>Calculator, country info, currency conversion and other small utilities bots ask for.</p></div>
       </div>
     </section>
+    <section class="case-section" aria-labelledby="story-title">
+      <div class="case-section-head reveal"><span class="section-no" aria-hidden="true">03</span><h2 id="story-title">Problem, hardest part and result</h2></div>
+      <div class="case-features case-trio">
+<div class="case-feature reveal"><h3>Problem</h3><p>WhatsApp bots need downloads from several platforms plus image cards, TTS, QR codes and utilities; wiring separate services for each is work.</p></div>
+<div class="case-feature reveal"><h3>Hardest part</h3><p>Keeping media downloads reliable: the YouTube fetch chain uses timeouts and a 75-second deadline, and demo-key rate limits are 30 per minute, 300 per hour and 3,000 per day on Cloudflare Workers.</p></div>
+<div class="case-feature reveal"><h3>Result</h3><p>Live on Cloudflare Workers with a demo key, six download platforms (YouTube, TikTok, Instagram, Facebook, X, Spotify) and endpoints for TTS, image cards, QR codes and tools.</p></div>
+      </div>
+    </section>
     <section class="case-section reveal" aria-labelledby="stack-title">
-      <div class="case-section-head"><span class="section-no" aria-hidden="true">03</span><h2 id="stack-title">Stack</h2></div>
+      <div class="case-section-head"><span class="section-no" aria-hidden="true">04</span><h2 id="stack-title">Stack</h2></div>
       <ul class="case-stack"><li>Cloudflare Workers</li><li>JavaScript</li><li>REST API</li></ul>
     </section>
-    <section class="case-section case-examples reveal" aria-labelledby="examples-title"><div class="case-section-head"><span class="section-no" aria-hidden="true">04</span><h2 id="examples-title">Example requests</h2></div>
+    <section class="case-section case-examples reveal" aria-labelledby="examples-title"><div class="case-section-head"><span class="section-no" aria-hidden="true">05</span><h2 id="examples-title">Example requests</h2></div>
     <p>Plain GET requests with the demo key. Paste one into a browser or call it from any bot.</p>
     <pre tabindex="0" aria-label="Example API requests"><code>GET https://tayyab-bot-api.tayyab03417.workers.dev/api/qr?text=hello&amp;apikey=tayyab
 
@@ -111,15 +119,15 @@ GET https://tayyab-bot-api.tayyab03417.workers.dev/api/download?url=&lt;media li
       <div><p>Every endpoint takes the demo key tayyab, so you can test a real request before wiring it into a bot.</p><div class="case-actions"><a class="btn btn-solid" href="https://tayyab-bot-api.tayyab03417.workers.dev">Open the live API</a><a class="btn" href="https://github.com/CodeWithTayyab96/tayyab-bot-api">GitHub repository</a></div></div>
     </section>
     <nav class="case-navigation" aria-label="Project navigation">
-      <a class="case-next reveal" href="../healthbridge/" rel="next"><span class="eyebrow">Next project / 07</span><span class="case-next-title">HealthBridge AI</span><span class="case-next-arrow" aria-hidden="true">↗</span></a>
+      <a class="case-next reveal" href="../healthbridge/" rel="next"><span class="eyebrow">Next project / 01</span><span class="case-next-title">HealthBridge AI</span><span class="case-next-arrow" aria-hidden="true">↗</span></a>
       <details class="case-more"><summary>All projects</summary>
         <ul>
-          <li><a href="../jarvis/">Jarvis</a></li>
+          <li><a href="../healthbridge/">HealthBridge AI</a></li>
           <li><a href="../blood-donation/">Blood Donation Management System</a></li>
           <li><a href="../neuralchat/">NeuralChat</a></li>
-          <li><a href="../optimus-bot/">Optimus-Bot</a></li>
+          <li><a href="../jarvis/">Jarvis</a></li>
+          <li><a href="../megatron-bot/">Megatron-Bot</a></li>
           <li><a href="../free-tools/">Free Tools</a></li>
-          <li><a href="../healthbridge/">HealthBridge AI</a></li>
         </ul>
       </details>
     </nav>
