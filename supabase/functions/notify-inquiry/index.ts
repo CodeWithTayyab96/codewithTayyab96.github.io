@@ -113,11 +113,9 @@ Deno.serve(async (request) => {
   }
 
   const expectedSecret = Deno.env.get("WEBHOOK_SECRET");
-  if (expectedSecret) {
-    const supplied = request.headers.get("x-webhook-secret");
-    if (!supplied || supplied !== expectedSecret) {
-      return json({ error: "Unauthorized" }, 401);
-    }
+  const supplied = request.headers.get("x-webhook-secret");
+  if (!expectedSecret || !supplied || supplied !== expectedSecret) {
+    return json({ error: "Unauthorized" }, 401);
   }
 
   let payload: WebhookPayload;
