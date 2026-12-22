@@ -400,6 +400,9 @@ section[tabindex="-1"]:focus { outline: none; }
 .project-visual.portrait .shot-frame img {
   aspect-ratio: 4 / 4.6; object-fit: cover; object-position: top center;
 }
+.project-visual.wide-shot .shot-frame img {
+  aspect-ratio: 935 / 483; object-fit: contain;
+}
 .shot-caption {
   margin-top: 0.6rem; font-size: 0.78rem; color: var(--faint);
 }
