@@ -46,6 +46,7 @@
      choice works for every visitor. The matching inline script in each
      page head applies the saved theme before first paint. */
   var THEMES = {
+    'light-editorial': { name: 'Light Editorial', bar: '#f7f5f0' },
     'warm-clay': { name: 'Warm Clay', bar: '#100e0c' },
     'deep-space': { name: 'Deep Space', bar: '#070b14' },
     'ink-paper': { name: 'Ink and Paper', bar: '#f4efe6' },
@@ -53,7 +54,7 @@
   };
   var THEME_KEYS = Object.keys(THEMES);
   function applyTheme(key, save) {
-    if (!THEMES[key]) key = 'warm-clay';
+    if (!THEMES[key]) key = 'light-editorial';
     document.documentElement.setAttribute('data-theme', key);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', THEMES[key].bar);
@@ -71,7 +72,7 @@
       try { localStorage.setItem('portfolio-theme', key); } catch (e) { /* private mode */ }
     }
   }
-  applyTheme(document.documentElement.getAttribute('data-theme') || 'warm-clay', false);
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'light-editorial', false);
   document.querySelectorAll('[data-theme-choice]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       applyTheme(btn.getAttribute('data-theme-choice'), true);
@@ -79,7 +80,7 @@
   });
   document.querySelectorAll('.theme-cycle').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var current = document.documentElement.getAttribute('data-theme') || 'warm-clay';
+      var current = document.documentElement.getAttribute('data-theme') || 'light-editorial';
       var next = THEME_KEYS[(THEME_KEYS.indexOf(current) + 1) % THEME_KEYS.length];
       applyTheme(next, true);
     });

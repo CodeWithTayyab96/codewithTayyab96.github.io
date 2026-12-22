@@ -83,3 +83,22 @@
   .case-actions .btn { width: 100%; }
   .case-examples pre { padding: 1rem; }
 }
+
+/* Light Editorial skin for case studies */
+:root[data-theme="light-editorial"] .case-facts {
+  border: 1px solid var(--rule); border-radius: 20px; background: var(--bg-raised); padding: 0 1.5rem;
+}
+:root[data-theme="light-editorial"] .case-shots img { border-radius: 14px; }
+:root[data-theme="light-editorial"] .case-feature {
+  border: 1px solid var(--rule); border-radius: 14px; background: var(--bg-raised);
+  padding: 1.4rem; margin-bottom: 1rem;
+}
+:root[data-theme="light-editorial"] .case-features { gap: 1rem; }
+:root[data-theme="light-editorial"] .case-examples pre { border-radius: 14px; background: var(--bg-quiet); }
+:root[data-theme="light-editorial"] .case-cta {
+  border: 1px solid var(--rule); border-radius: 20px; background: var(--bg-raised); padding: 2rem;
+}
+@media (max-width: 640px) {
+  :root[data-theme="light-editorial"] .case-facts,
+  :root[data-theme="light-editorial"] .case-cta { padding: 1.2rem; }
+}
