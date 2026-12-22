@@ -248,8 +248,8 @@
       <div class="fb reveal">
         <h3>Show some love</h3>
         <p>If the work looks useful, tap the button. Your feedback helps me improve the work.</p>
-        <div class="big-count" id="like-count">Loading</div>
-        <p class="form-note" id="like-label">likes so far</p>
+        <div class="big-count" id="like-count" aria-label="Likes loading">&#8230;</div>
+        <p class="form-note" id="like-label">loading likes</p>
         <button class="like-btn" id="like-btn" type="button" aria-pressed="false"><span id="like-btn-text">Like this portfolio</span></button>
         <p class="status" id="like-status" role="status"></p>
       </div>
@@ -263,8 +263,8 @@
           <button class="star" type="button" data-stars="4" aria-label="4 stars">&#9733;</button>
           <button class="star" type="button" data-stars="5" aria-label="5 stars">&#9733;</button>
         </div>
-        <div class="big-count" id="rating-avg">Loading</div>
-        <p class="form-note" id="rating-label">shared visitor ratings</p>
+        <div class="big-count" id="rating-avg" aria-label="Rating loading">&#8230;</div>
+        <p class="form-note" id="rating-label">loading ratings</p>
         <p class="status" id="rate-status" role="status"></p>
       </div>
     </div>
@@ -284,7 +284,7 @@
     </div>
     <h3 class="comments-heading">Recent comments</h3>
     <ul class="comments" id="comments"></ul>
-    <p class="empty-note" id="comments-empty">No comments yet. Yours could be the first.</p>
+    <p class="empty-note" id="comments-empty" hidden>Loading comments.</p>
     <p class="fb-note" id="feedback-note" hidden>Feedback is temporarily unavailable. Please email tayyabuq1@gmail.com.</p>
   </section>
   <section id="contact" class="contact">
