@@ -405,6 +405,9 @@ section[tabindex="-1"]:focus { outline: none; }
 .project-visual.portrait .shot-frame img {
   aspect-ratio: 4 / 4.6; object-fit: cover; object-position: top center;
 }
+.project-visual.wide-shot .shot-frame img {
+  aspect-ratio: 935 / 483; object-fit: contain;
+}
 .shot-caption {
   margin-top: 0.6rem; font-size: 0.78rem; color: var(--faint);
 }
@@ -479,7 +482,7 @@ section[tabindex="-1"]:focus { outline: none; }
 .stars { display: flex; gap: 0.1rem; margin-top: 1rem; }
 .star {
   width: 44px; height: 44px; padding: 0; background: none; border: 0;
-  color: var(--rule-strong); font-size: 1.7rem; line-height: 1; cursor: pointer;
+  color: var(--control); font-size: 1.7rem; line-height: 1; cursor: pointer;
 }
 .star:hover, .star.on { color: var(--accent); }
 .star:disabled { cursor: default; }
@@ -535,6 +538,8 @@ select {
   line-height: 1.22; color: var(--ink);
 }
 .contact-copy { max-width: 58ch; margin-top: 1.2rem; color: var(--muted); }
+.contact-actions { margin-top: 1.8rem; }
+.contact-actions + .contact-links { margin-top: 1rem; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-top: 1.8rem; font-weight: 600; }
 .contact-links a { min-height: 44px; display: inline-flex; align-items: center; }
 .profile-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.5rem; margin-top: 0.9rem; font-weight: 600; }
@@ -659,3 +664,18 @@ select {
   .hero-actions { gap: 0.65rem; }
   .contact-links { gap: 0.3rem 1.4rem; }
 }
+
+/* Phase 2: first-screen hero sizing */
+.hero { padding-top: 2.5rem; }
+.hero-status { margin-bottom: 1.25rem; }
+.hero h1 { font-size: clamp(2.9rem, 6vw, 5rem); max-width: none; }
+
+/* Simple text card used where no product screenshot exists. */
+.text-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem;
+  min-height: 15rem; padding: 1.5rem;
+  border: 1px solid var(--rule-strong); background: var(--bg-raised);
+}
+.text-card-name { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.05; color: var(--ink); }
+.text-card-meta { color: var(--muted); font-size: 0.95rem; }
+.text-card a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }

@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#100e0c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23100e0c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23d97a4f' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
   <title>NeuralChat, Muhammad Tayyab Imran</title>
-  <meta name="description" content="NeuralChat by Muhammad Tayyab Imran: AI chat web app in TypeScript and React with Supabase, live at neuralchat.live, with web search answers and shareable chats.">
+  <meta name="description" content="NeuralChat by Muhammad Tayyab Imran: privacy-first AI chat at neuralchat.live with saved chats, link sharing and web search; users bring their own Groq, OpenAI, Gemini or OpenRouter keys, encrypted with AES-256.">
   <link rel="canonical" href="https://tayyabimran.cv/projects/neuralchat/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Muhammad Tayyab Imran">
   <meta property="og:title" content="NeuralChat, Muhammad Tayyab Imran">
-  <meta property="og:description" content="AI conversations with web search, saved chats and sharing by link.">
+  <meta property="og:description" content="Privacy-first AI chat with saved chats, link sharing and web search; bring your own encrypted API keys.">
   <meta property="og:url" content="https://tayyabimran.cv/projects/neuralchat/">
   <meta property="og:image" content="https://tayyabimran.cv/assets/shots/neuralchat-workspace.webp">
   <meta property="og:image:width" content="1280">
@@ -19,16 +19,16 @@
   <meta property="og:image:alt" content="NeuralChat sample workspace view on desktop">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NeuralChat, Muhammad Tayyab Imran">
-  <meta name="twitter:description" content="AI conversations with web search, saved chats and sharing by link.">
+  <meta name="twitter:description" content="Privacy-first AI chat with saved chats, link sharing and web search; bring your own encrypted API keys.">
   <meta name="twitter:image" content="https://tayyabimran.cv/assets/shots/neuralchat-workspace.webp">
   <meta name="twitter:image:alt" content="NeuralChat sample workspace view on desktop">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>(function(){var t='warm-clay';try{var s=localStorage.getItem('portfolio-theme');if(['warm-clay','deep-space','ink-paper','emerald-terminal'].indexOf(s)>-1)t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('js');})();</script>
-  <link rel="stylesheet" href="../../styles.css?v=20261220d">
-  <link rel="stylesheet" href="../../project.css?v=20261220d">
-  <script src="../../script.js?v=20261220d" defer></script>
+  <script>(function(){try{var t=localStorage.getItem('portfolio-theme');if(['warm-clay','deep-space','ink-paper','emerald-terminal'].indexOf(t)>-1){document.documentElement.setAttribute('data-theme',t);}}catch(e){}document.documentElement.classList.add('js');})();</script>
+  <link rel="stylesheet" href="../../styles.css?v=20261222c">
+  <link rel="stylesheet" href="../../project.css?v=20261222c">
+  <script src="../../script.js?v=20261222c" defer></script>
   <noscript>
     <style>
       @media (max-width: 800px) {
@@ -49,7 +49,7 @@
       <nav class="nav-links" id="nav-links" aria-label="Portfolio sections">
         <a href="../../#services">Services</a>
         <a href="../../#skills">Skills</a>
-        <a href="../../#journey">Journey</a>
+        <a href="../../#training">Training</a>
         <a href="../../#projects">Projects</a>
         <a href="../../#feedback">Feedback</a>
         <a href="../../#contact" class="nav-contact">Contact</a>
@@ -72,7 +72,7 @@
       <p class="case-summary reveal">AI conversations with web search, saved chats and sharing by link.</p>
       <div class="case-actions reveal"><a class="btn btn-solid" href="https://neuralchat.live">Visit NeuralChat</a><a class="btn" href="https://neuralchat.live/download">Download page</a></div>
     </div>
-    <div class="case-facts reveal" aria-label="Project facts">
+    <div class="case-facts reveal" role="group" aria-label="Project facts">
       <ul><li><b>Live</b><span>running at neuralchat.live</span></li><li><b>TypeScript</b><span>React front end with Supabase behind it</span></li><li><b>Shareable</b><span>conversations can be shared by link</span></li></ul>
     </div>
     <section class="case-section" aria-labelledby="screens-title">
@@ -93,8 +93,16 @@
 <div class="case-feature reveal"><h3>Download page</h3><p>A dedicated page for getting the app, kept current with each release.</p></div>
       </div>
     </section>
+    <section class="case-section" aria-labelledby="story-title">
+      <div class="case-section-head reveal"><span class="section-no" aria-hidden="true">03</span><h2 id="story-title">Problem, hardest part and result</h2></div>
+      <div class="case-features case-trio">
+<div class="case-feature reveal"><h3>Problem</h3><p>People want AI chat without handing over API keys or being tied to one provider; NeuralChat is a privacy-first workspace where users bring their own keys.</p></div>
+<div class="case-feature reveal"><h3>Hardest part</h3><p>Keeping many AI providers, saved chats, sharing and web search working together in one clean chat workspace, with user keys encrypted and never exposed.</p></div>
+<div class="case-feature reveal"><h3>Result</h3><p>Live at neuralchat.live with accounts, saved chats, link sharing and web search; the site says users bring their own Groq, OpenAI, Gemini or OpenRouter keys, encrypted with AES-256.</p></div>
+      </div>
+    </section>
     <section class="case-section reveal" aria-labelledby="stack-title">
-      <div class="case-section-head"><span class="section-no" aria-hidden="true">03</span><h2 id="stack-title">Stack</h2></div>
+      <div class="case-section-head"><span class="section-no" aria-hidden="true">04</span><h2 id="stack-title">Stack</h2></div>
       <ul class="case-stack"><li>TypeScript</li><li>React</li><li>Supabase</li><li>Vercel</li></ul>
     </section>
 
@@ -103,15 +111,15 @@
       <div><p>It runs in the browser, nothing to install. The download page has the app builds.</p><div class="case-actions"><a class="btn btn-solid" href="https://neuralchat.live">Visit NeuralChat</a><a class="btn" href="https://neuralchat.live/download">Download page</a></div></div>
     </section>
     <nav class="case-navigation" aria-label="Project navigation">
-      <a class="case-next reveal" href="../optimus-bot/" rel="next"><span class="eyebrow">Next project / 04</span><span class="case-next-title">Optimus-Bot</span><span class="case-next-arrow" aria-hidden="true">↗</span></a>
+      <a class="case-next reveal" href="../jarvis/" rel="next"><span class="eyebrow">Next project / 04</span><span class="case-next-title">Jarvis</span><span class="case-next-arrow" aria-hidden="true">↗</span></a>
       <details class="case-more"><summary>All projects</summary>
         <ul>
-          <li><a href="../jarvis/">Jarvis</a></li>
+          <li><a href="../healthbridge/">HealthBridge AI</a></li>
           <li><a href="../blood-donation/">Blood Donation Management System</a></li>
-          <li><a href="../optimus-bot/">Optimus-Bot</a></li>
+          <li><a href="../jarvis/">Jarvis</a></li>
+          <li><a href="../megatron-bot/">Megatron-Bot</a></li>
           <li><a href="../free-tools/">Free Tools</a></li>
           <li><a href="../tayyab-bot-api/">tayyab-bot-api</a></li>
-          <li><a href="../healthbridge/">HealthBridge AI</a></li>
         </ul>
       </details>
     </nav>

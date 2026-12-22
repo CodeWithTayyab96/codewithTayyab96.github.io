@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#100e0c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23100e0c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23d97a4f' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
   <title>Blood Donation Management System, Muhammad Tayyab Imran</title>
-  <meta name="description" content="Blood Donation Management System by Muhammad Tayyab Imran: Android app connecting blood donors with patients, live blood stock, emergency donor alerts, offline storage with Supabase sync.">
+  <meta name="description" content="Blood Donation Management System by Muhammad Tayyab Imran: Android app in Kotlin with donor matching, live stock for all 8 blood groups, emergency alerts, offline SQLite, Supabase sync and in-app updates.">
   <link rel="canonical" href="https://tayyabimran.cv/projects/blood-donation/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Muhammad Tayyab Imran">
   <meta property="og:title" content="Blood Donation Management System, Muhammad Tayyab Imran">
-  <meta property="og:description" content="Connecting blood donors, patients and managers in one Android app.">
+  <meta property="og:description" content="Android blood donation app with donor matching, live stock, offline SQLite, Supabase sync and emergency alerts.">
   <meta property="og:url" content="https://tayyabimran.cv/projects/blood-donation/">
   <meta property="og:image" content="https://tayyabimran.cv/assets/shots/blood-home.webp">
   <meta property="og:image:width" content="520">
@@ -19,16 +19,16 @@
   <meta property="og:image:alt" content="Blood Donation app home screen with urgent request alert">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Blood Donation Management System, Muhammad Tayyab Imran">
-  <meta name="twitter:description" content="Connecting blood donors, patients and managers in one Android app.">
+  <meta name="twitter:description" content="Android blood donation app with donor matching, live stock, offline SQLite, Supabase sync and emergency alerts.">
   <meta name="twitter:image" content="https://tayyabimran.cv/assets/shots/blood-home.webp">
   <meta name="twitter:image:alt" content="Blood Donation app home screen with urgent request alert">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>(function(){var t='warm-clay';try{var s=localStorage.getItem('portfolio-theme');if(['warm-clay','deep-space','ink-paper','emerald-terminal'].indexOf(s)>-1)t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('js');})();</script>
-  <link rel="stylesheet" href="../../styles.css?v=20261220d">
-  <link rel="stylesheet" href="../../project.css?v=20261220d">
-  <script src="../../script.js?v=20261220d" defer></script>
+  <script>(function(){try{var t=localStorage.getItem('portfolio-theme');if(['warm-clay','deep-space','ink-paper','emerald-terminal'].indexOf(t)>-1){document.documentElement.setAttribute('data-theme',t);}}catch(e){}document.documentElement.classList.add('js');})();</script>
+  <link rel="stylesheet" href="../../styles.css?v=20261222c">
+  <link rel="stylesheet" href="../../project.css?v=20261222c">
+  <script src="../../script.js?v=20261222c" defer></script>
   <noscript>
     <style>
       @media (max-width: 800px) {
@@ -49,7 +49,7 @@
       <nav class="nav-links" id="nav-links" aria-label="Portfolio sections">
         <a href="../../#services">Services</a>
         <a href="../../#skills">Skills</a>
-        <a href="../../#journey">Journey</a>
+        <a href="../../#training">Training</a>
         <a href="../../#projects">Projects</a>
         <a href="../../#feedback">Feedback</a>
         <a href="../../#contact" class="nav-contact">Contact</a>
@@ -72,8 +72,8 @@
       <p class="case-summary reveal">Connecting blood donors, patients and managers in one Android app.</p>
       <div class="case-actions reveal"><a class="btn btn-solid" href="https://github.com/CodeWithTayyab96/-Blood-Donation-Management-System/releases/latest/download/app-release.apk">Download the APK</a><a class="btn" href="https://github.com/CodeWithTayyab96/-Blood-Donation-Management-System">GitHub repository</a></div>
     </div>
-    <div class="case-facts reveal" aria-label="Project facts">
-      <ul><li><b>v1.28</b><span>current release, signed APK with in-app updates</span></li><li><b>Android 8.0+</b><span>runs on API 26 and above</span></li><li><b>Online and offline</b><span>SQLite on the phone, Supabase sync when connected</span></li></ul>
+    <div class="case-facts reveal" role="group" aria-label="Project facts">
+      <ul><li><b>v1.29</b><span>current release, signed APK with in-app updates</span></li><li><b>Android 8.0+</b><span>runs on API 26 and above</span></li><li><b>Online and offline</b><span>SQLite on the phone, Supabase sync when connected</span></li></ul>
     </div>
     <section class="case-section" aria-labelledby="screens-title">
       <div class="case-section-head reveal"><span class="section-no" aria-hidden="true">01</span><h2 id="screens-title">Look inside</h2></div>
@@ -96,8 +96,16 @@
 <div class="case-feature reveal"><h3>In-app updater</h3><p>New signed releases are checked and offered inside the app, so users stay on the latest version.</p></div>
       </div>
     </section>
+    <section class="case-section" aria-labelledby="story-title">
+      <div class="case-section-head reveal"><span class="section-no" aria-hidden="true">03</span><h2 id="story-title">Problem, hardest part and result</h2></div>
+      <div class="case-features case-trio">
+<div class="case-feature reveal"><h3>Problem</h3><p>Blood banks and families needed one place to register donors, raise requests, match compatible eligible donors and track live stock by blood group, including when the phone has no internet.</p></div>
+<div class="case-feature reveal"><h3>Hardest part</h3><p>Making writes safe when the connection is unreliable: the app shows the local SQLite copy first, refreshes from Supabase in the background, and saves offline changes to sync later.</p></div>
+<div class="case-feature reveal"><h3>Result</h3><p>Shipped v1.29 (versionCode 30) on 22 December 2026 as a signed Android release with offline SQLite + Supabase sync, live stock for all 8 blood groups, English/Urdu RTL UI and in-app updates.</p></div>
+      </div>
+    </section>
     <section class="case-section reveal" aria-labelledby="stack-title">
-      <div class="case-section-head"><span class="section-no" aria-hidden="true">03</span><h2 id="stack-title">Stack</h2></div>
+      <div class="case-section-head"><span class="section-no" aria-hidden="true">04</span><h2 id="stack-title">Stack</h2></div>
       <ul class="case-stack"><li>Kotlin</li><li>SQLite</li><li>Supabase</li><li>Android 8.0+</li></ul>
     </section>
 
@@ -109,12 +117,12 @@
       <a class="case-next reveal" href="../neuralchat/" rel="next"><span class="eyebrow">Next project / 03</span><span class="case-next-title">NeuralChat</span><span class="case-next-arrow" aria-hidden="true">↗</span></a>
       <details class="case-more"><summary>All projects</summary>
         <ul>
-          <li><a href="../jarvis/">Jarvis</a></li>
+          <li><a href="../healthbridge/">HealthBridge AI</a></li>
           <li><a href="../neuralchat/">NeuralChat</a></li>
-          <li><a href="../optimus-bot/">Optimus-Bot</a></li>
+          <li><a href="../jarvis/">Jarvis</a></li>
+          <li><a href="../megatron-bot/">Megatron-Bot</a></li>
           <li><a href="../free-tools/">Free Tools</a></li>
           <li><a href="../tayyab-bot-api/">tayyab-bot-api</a></li>
-          <li><a href="../healthbridge/">HealthBridge AI</a></li>
         </ul>
       </details>
     </nav>
