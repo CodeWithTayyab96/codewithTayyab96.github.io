@@ -361,9 +361,10 @@
   'use strict';
   /* ===== Feedback backend: Supabase =====
      Project: NeuralChat (wecxsvkivbehrkydkjwg), chosen 2026-12-15.
-     Table: portfolio_feedback (id bigint pk, kind text, name text,
-     message text, rating int, created_at timestamptz).
-     RLS: anon can SELECT and INSERT only. */
+     Table: portfolio_feedback. RLS allows anon SELECT (likes, ratings,
+     approved comments) and INSERT only. All inserts use return=minimal.
+     Totals come from portfolio_feedback_totals() after the SQL migration;
+     before it runs, the page falls back to reading all like/rating rows. */
   var SUPABASE_URL = 'https://wecxsvkivbehrkydkjwg.supabase.co'; /* NeuralChat project, portfolio_feedback table */
   var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndlY3hzdmtpdmJlaHJreWRrandnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2MzA4MjEsImV4cCI6MjA5MzIwNjgyMX0.l_S9Vl-hgG36Qrr6TwcmwMqkhQfB_lbpEH6ILKDLcNs'; /* anon public key, RLS limits it to read + insert */
   var configured = SUPABASE_URL.indexOf('TODO') !== 0 && SUPABASE_ANON_KEY.indexOf('TODO') !== 0;
@@ -388,7 +389,7 @@
   var commentsEmpty = document.getElementById('comments-empty');
   var feedbackNote = document.getElementById('feedback-note');
 
-  var liked = false, rated = 0;
+  var liked = false, rated = 0, reviewMode = false;
   try {
     liked = localStorage.getItem('portfolio-liked') === '1';
     rated = Number(localStorage.getItem('portfolio-rated') || 0);
@@ -445,22 +446,52 @@
     commentsEmpty.textContent = 'Comments could not load. Please email tayyabuq1@gmail.com.';
   }
 
-  function loadFeedback() {
-    if (!configured) { offline(); return Promise.resolve(); }
-    return rest('portfolio_feedback?select=kind,name,message,rating,created_at&kind=in.(like,rating,comment)&order=created_at.desc&limit=200')
+  function loadComments(approvedOnly) {
+    var path = 'portfolio_feedback?select=name,message,created_at&kind=eq.comment&order=created_at.desc&limit=50';
+    if (approvedOnly) path += '&approved=eq.true';
+    return rest(path);
+  }
+  function loadAllLikeRatingRows(offset, acc) {
+    return rest('portfolio_feedback?select=kind,rating&kind=in.(like,rating)&order=created_at.desc&limit=1000&offset=' + offset)
       .then(function (rows) {
-        var likes = 0, sum = 0, count = 0, comments = [];
-        rows.forEach(function (r) {
+        if (!rows || !rows.length) return acc;
+        return loadAllLikeRatingRows(offset + rows.length, acc.concat(rows));
+      });
+  }
+  function loadLegacyFeedback() {
+    reviewMode = false;
+    return Promise.all([loadAllLikeRatingRows(0, []), loadComments(false)])
+      .then(function (results) {
+        var likes = 0, sum = 0, count = 0;
+        results[0].forEach(function (r) {
           if (r.kind === 'like') likes++;
           else if (r.kind === 'rating' && r.rating) { sum += r.rating; count++; }
-          else if (r.kind === 'comment') comments.push(r);
         });
-        render({ likes: likes, ratingAvg: count ? sum / count : 0, ratingCount: count, comments: comments.slice(0, 20) });
+        render({ likes: likes, ratingAvg: count ? sum / count : 0, ratingCount: count, comments: results[1] || [] });
+      });
+  }
+  function loadFeedback() {
+    if (!configured) { offline(); return Promise.resolve(); }
+    return rest('rpc/portfolio_feedback_totals', { method: 'POST', body: '{}' })
+      .then(function (data) {
+        var totals = Array.isArray(data) ? data[0] : data;
+        if (!totals || totals.likes === undefined || totals.rating_count === undefined) throw new Error('totals unavailable');
+        return loadComments(true).then(function (comments) {
+          reviewMode = true;
+          render({
+            likes: Number(totals.likes) || 0,
+            ratingAvg: Number(totals.rating_avg) || 0,
+            ratingCount: Number(totals.rating_count) || 0,
+            comments: comments || []
+          });
+        });
       })
-      .catch(offline);
+      .catch(function () {
+        return loadLegacyFeedback().catch(offline);
+      });
   }
   function insert(row) {
-    return rest('portfolio_feedback', { method: 'POST', body: JSON.stringify(row) });
+    return rest('portfolio_feedback', { method: 'POST', minimal: true, body: JSON.stringify(row) });
   }
 
   paintLiked();
@@ -522,7 +553,9 @@
       .then(function () {
         textInput.value = '';
         commentStatus.classList.remove('error');
-        commentStatus.textContent = 'Comment posted. Thank you.';
+        commentStatus.textContent = reviewMode
+          ? 'Comment submitted. It will appear after review.'
+          : 'Comment posted. Thank you.';
         loadFeedback();
       })
       .catch(function () {
